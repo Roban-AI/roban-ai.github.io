@@ -1,0 +1,8 @@
+{
+  "_comment": "Manually assigned original publication dates. Never derive these from a paper version, edit time, Git commit, or build date. Month-only values preserve the precision of older publication records.",
+  "posts": {
+    "levels-of-embodied-intelligence": {
+      "published": "2026-12-04"
+    }
+  }
+}

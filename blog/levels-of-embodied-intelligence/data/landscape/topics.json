@@ -1,0 +1,163 @@
+[
+  {
+    "id": "foundation",
+    "label": "Foundation / LLM terms",
+    "terms": [
+      "foundation model",
+      "large language model",
+      "large multimodal model",
+      "vision-language model",
+      "LLM",
+      "VLM"
+    ],
+    "pattern": "(?i:\\b(?:foundation models?|large language models?|large multimodal models?|vision[ -]language models?)\\b)|\\b(?:LLMs?|VLMs?)\\b",
+    "label_cn": "基础 / 语言模型用语"
+  },
+  {
+    "id": "vla",
+    "label": "VLA terms",
+    "terms": [
+      "vision-language-action",
+      "vision language action",
+      "VLA"
+    ],
+    "pattern": "(?i:\\bvision[ -]language[ -]action\\b)|\\bVLAs?\\b",
+    "label_cn": "视觉语言动作模型用语"
+  },
+  {
+    "id": "imitation",
+    "label": "Imitation / demo terms",
+    "terms": [
+      "imitation learning",
+      "learning from demonstrations",
+      "behavioral cloning",
+      "behavioural cloning"
+    ],
+    "pattern": "(?i:\\b(?:imitation learning|learning from demonstrations?|behaviou?ral cloning)\\b)",
+    "label_cn": "模仿 / 示教用语"
+  },
+  {
+    "id": "reinforcement",
+    "label": "Reinforcement learning terms",
+    "terms": [
+      "reinforcement learning",
+      "RL"
+    ],
+    "pattern": "(?i:\\breinforcement learning\\b)|\\bRL\\b",
+    "label_cn": "强化学习用语"
+  },
+  {
+    "id": "world",
+    "label": "World model terms",
+    "terms": [
+      "world model",
+      "world models",
+      "world modeling",
+      "world modelling"
+    ],
+    "pattern": "(?i:\\bworld[ -](?:models?|modeling|modelling)\\b)",
+    "label_cn": "世界模型用语"
+  },
+  {
+    "id": "simulation",
+    "label": "Simulation / transfer terms",
+    "terms": [
+      "simulation",
+      "simulator",
+      "sim-to-real",
+      "sim2real",
+      "domain randomization"
+    ],
+    "pattern": "(?i:\\b(?:simulations?|simulators?|sim[ -]to[ -]real|sim2real|domain randomi[sz]ation)\\b)",
+    "label_cn": "仿真 / 迁移用语"
+  },
+  {
+    "id": "planning",
+    "label": "Planning / control terms",
+    "terms": [
+      "motion planning",
+      "path planning",
+      "trajectory optimization",
+      "model predictive control",
+      "whole-body control"
+    ],
+    "pattern": "(?i:\\b(?:motion planning|path planning|trajectory optimi[sz]ation|model predictive control|whole[ -]body control)\\b)",
+    "label_cn": "规划 / 控制部分用语"
+  },
+  {
+    "id": "manipulation",
+    "label": "Manipulation / grasp terms",
+    "terms": [
+      "manipulation",
+      "manipulator",
+      "grasping",
+      "grasp",
+      "pick-and-place"
+    ],
+    "pattern": "(?i:\\b(?:manipulat(?:ion|ors?)|grasps?|grasping|pick[ -]and[ -]place)\\b)",
+    "label_cn": "操作 / 抓取用语"
+  },
+  {
+    "id": "dexterity",
+    "label": "Dexterity / robot hand terms",
+    "terms": [
+      "dexterous manipulation",
+      "dexterous hand",
+      "robotic hand",
+      "in-hand manipulation",
+      "multi-fingered hand"
+    ],
+    "pattern": "(?i:\\b(?:dexterous manipulation|dexterous hands?|robotic hands?|in[ -]hand manipulation|multi[ -]fingered hands?)\\b)",
+    "label_cn": "灵巧操作 / 机械手用语"
+  },
+  {
+    "id": "navigation",
+    "label": "Navigation / locomotion terms",
+    "terms": [
+      "navigation",
+      "locomotion",
+      "legged robot",
+      "mobile robot",
+      "quadruped"
+    ],
+    "pattern": "(?i:\\b(?:navigation|locomotion|legged robots?|mobile robots?|quadrupeds?)\\b)",
+    "label_cn": "导航 / 运动用语"
+  },
+  {
+    "id": "tactile",
+    "label": "Tactile / force sensor terms",
+    "terms": [
+      "tactile",
+      "haptic",
+      "force sensing",
+      "force sensor"
+    ],
+    "pattern": "(?i:\\b(?:tactile|haptics?|force sensing|force sensors?)\\b)",
+    "label_cn": "触觉 / 力传感用语"
+  },
+  {
+    "id": "interaction",
+    "label": "Human–robot interaction terms",
+    "terms": [
+      "human-robot interaction",
+      "human robot interaction",
+      "HRI"
+    ],
+    "pattern": "(?i:\\bhuman[ -]robot interaction\\b)|\\bHRI\\b",
+    "label_cn": "人机交互用语"
+  },
+  {
+    "id": "memory",
+    "label": "Memory / continual / ICL terms",
+    "terms": [
+      "episodic memory",
+      "agent memory",
+      "long-term memory",
+      "continual learning",
+      "lifelong learning",
+      "in-context learning"
+    ],
+    "pattern": "(?i:\\b(?:episodic memor(?:y|ies)|agent memor(?:y|ies)|long[ -]term memory|continual learning|lifelong learning|in[ -]context learning)\\b)",
+    "label_cn": "记忆 / 持续与上下文学习用语"
+  }
+]

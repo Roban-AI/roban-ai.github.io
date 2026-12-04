@@ -1,0 +1,1147 @@
+{
+  "paper": {
+    "title": {
+      "en": "Levels of Embodied Intelligence: A Vision and Roadmap toward Self-Evolving Robots",
+      "zh": "具身智能分级：迈向自进化机器人的愿景与路线图"
+    },
+    "version": "v1.152",
+    "date": "2026-12-04",
+    "arxiv_id": "2612.05701",
+    "arxiv": "https://arxiv.org/abs/2612.05701",
+    "arxiv_pdf": "https://arxiv.org/pdf/2612.05701",
+    "pdf": "https://arxiv.org/pdf/2612.05701",
+    "tagline": {
+      "en": "How can a robot turn experience into lasting capability?",
+      "zh": "机器人怎样把一次经历，变成日后用得上的能力？"
+    },
+    "summary": {
+      "en": "LoEI defines six levels for how deployed robots acquire and retain capability—from programmed control (L0) to improving how future learning works (L5)—reported alongside task breadth. A retained update counts only when held-out jobs across operating periods beat a matched no-update control with human help logged.",
+      "zh": "LoEI 提出六级框架，刻画已部署机器人如何获得并保留能力——从预设程序控制（L0）到改进未来的学习方式（L5），并与任务广度并行报告。只有跨运行周期的保留测试优于“不更新对照”且记录人工协助的改动，才计为持久升级。"
+    }
+  },
+  "inventory": {
+    "agents": 85,
+    "components": 17
+  },
+  "audit": {
+    "cutoff": "2026-10-13",
+    "scope": {
+      "en": "Of 24 selected systems audited against public evidence at the 13 October 2026 cutoff, 0 passed the full L3 criteria, 23 showed candidate evidence across parts of the learning cycle, and 1 (CLARE) failed the autonomous-experience requirement because new adapters are trained from externally supplied demonstrations rather than operating experience. Two gaps recur: short physical runs leave durability open, and gains after multiple changes lack matched controls.",
+      "zh": "截至2026年10月13日的公开证据审计考察了24个代表系统：0个完整通过L3协议，23个处于候选证据阶段（各自覆盖了学习闭环的不同局部），1个（CLARE）未满足自主运行经验来源要求（新适配器由外部示范训练得到，而非部署后的自主运行经验）。两类证据缺口反复出现：真机实验周期过短导致持久性存疑；多处改动叠加后缺少匹配对照，难以完成归因。"
+    },
+    "verdicts": {
+      "full": 0,
+      "provisional": 0,
+      "candidate": 23,
+      "fail": 1
+    },
+    "annotations": {
+      "l15": {
+        "en": "Working placement between a learned specialist (L1) and a broad generalist (L2).",
+        "zh": "处于专才模型（L1）与通用模型（L2）之间的过渡落点。"
+      },
+      "candidate": {
+        "en": "Marks systems with learning mechanisms for L3 whose public evidence does not pass the full L3 test.",
+        "zh": "表示已具备面向 L3 的学习机制，但公开报告尚不足以通过完整 L3 检验的系统。"
+      },
+      "prototype": {
+        "en": "Identifies research systems exploring later-level learning mechanisms (L4/L5) without verified deployment evidence.",
+        "zh": "指探索更高阶学习机制（L4/L5）但尚未建立部署验证证据的研究原型。"
+      }
+    }
+  },
+  "news": [
+    {
+      "date": "2026-12-04",
+      "tag": {
+        "en": "arXiv",
+        "zh": "预印本发布"
+      },
+      "text": {
+        "en": "The paper is now live on arXiv, alongside the companion repository and source-linked benchmark explorer.",
+        "zh": "论文已正式上线 arXiv，配套开源仓库与来源可查基准浏览器同步公开。"
+      },
+      "link": {
+        "label": {
+          "en": "arXiv:2612.05701",
+          "zh": "查看 arXiv:2612.05701"
+        },
+        "url": "https://arxiv.org/abs/2612.05701"
+      }
+    }
+  ],
+  "levels": [
+    {
+      "id": "L0",
+      "name": {
+        "en": "Scripted",
+        "zh": "预设程序"
+      },
+      "lead": {
+        "en": "Execute specified behavior.",
+        "zh": "执行预先规定的行为。"
+      },
+      "description": {
+        "en": "A fixed program or control law specifies behavior without a learned component.",
+        "zh": "由固定程序或控制律规定行为，不含学习得到的组成部分。"
+      },
+      "distinction": {
+        "en": "Feedback regulates execution under the specified control law; adding a capability calls for redesign rather than learning from experience.",
+        "zh": "反馈在预设控制律下调节执行过程；增加新能力需要重新设计，而非从经验中习得。"
+      },
+      "evidence": {
+        "en": "Handwritten scripts, fixed PID controllers, and model-based control without a learned component.",
+        "zh": "手写脚本、固定PID控制器，以及不含学习组件的模型控制。"
+      },
+      "works": []
+    },
+    {
+      "id": "L1",
+      "name": {
+        "en": "Specialist",
+        "zh": "专才模型"
+      },
+      "lead": {
+        "en": "Learn a bounded task family.",
+        "zh": "学习范围明确的一类任务。"
+      },
+      "description": {
+        "en": "Demonstrations or rewards train a specialist policy. Online adaptation may remain within that task family.",
+        "zh": "通过示范或奖励训练专用策略；在线适应也局限在这类任务范围内。"
+      },
+      "distinction": {
+        "en": "Learned competence distinguishes L1 from L0; single-task-family scope separates it from a pretrained generalist.",
+        "zh": "是否具备学习得到的能力，将L1与L0区分开；单类任务范围则将其与预训练通才区分。"
+      },
+      "evidence": {
+        "en": "QT-Opt, ACT / ALOHA, and Diffusion Policy in specialist evaluation settings.",
+        "zh": "QT-Opt、ACT / ALOHA与Diffusion Policy等专用任务评测设置是典型例证。"
+      },
+      "works": [
+        {
+          "name": "QT-Opt",
+          "url": "https://proceedings.mlr.press/v87/kalashnikov18a.html",
+          "key": "kalashnikov2018qtopt"
+        },
+        {
+          "name": "ACT / ALOHA",
+          "url": "https://arxiv.org/abs/2304.13705",
+          "key": "zhao2023act"
+        },
+        {
+          "name": "Diffusion Policy",
+          "url": "https://roboticsproceedings.org/rss19/p026.html",
+          "key": "chi2023diffusionpolicy"
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "name": {
+        "en": "Generalist",
+        "zh": "通用模型"
+      },
+      "lead": {
+        "en": "Generalize without lasting learning.",
+        "zh": "广泛泛化，尚无持久的学习增益。"
+      },
+      "description": {
+        "en": "Pretraining covers multiple kinds of work, while the repertoire stays frozen after deployment.",
+        "zh": "预训练覆盖多种任务，但在部署之后，系统的能力集合保持冻结。"
+      },
+      "distinction": {
+        "en": "Multi-task pretraining separates L2 from L1 while staying frozen; replanning and transient context adaptation do not establish lasting learning.",
+        "zh": "多任务预训练在“保持冻结”的前提下将L2与L1区分开；临时重规划或瞬时上下文适应，本身不构成持久学习。"
+      },
+      "evidence": {
+        "en": "Frozen deployments of RT-2, OpenVLA, and π0 illustrate a generalist repertoire held fixed after arrival.",
+        "zh": "RT-2、OpenVLA与π0的冻结部署，展示了系统到达现场时已固化下来的泛化广度。"
+      },
+      "works": [
+        {
+          "name": "RT-2",
+          "url": "https://proceedings.mlr.press/v229/zitkovich23a.html",
+          "key": "brohan2023rt2"
+        },
+        {
+          "name": "OpenVLA",
+          "url": "https://proceedings.mlr.press/v270/kim25c.html",
+          "key": "kim2024openvla"
+        },
+        {
+          "name": "π0",
+          "url": "https://roboticsproceedings.org/rss21/p010.html",
+          "key": "black2024pi0"
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "name": {
+        "en": "Self-Practice",
+        "zh": "自主练习"
+      },
+      "lead": {
+        "en": "Improve through operating experience.",
+        "zh": "从运行经验中持续改进。"
+      },
+      "description": {
+        "en": "Interactions persistently improve weights, memory, skills, or execution code, with bounded human assistance.",
+        "zh": "运行交互持续改进策略权重、持久记忆、技能库或执行代码，并受有界的人工协助预算约束。"
+      },
+      "distinction": {
+        "en": "Crosses from frozen use to retained learning (reported alongside initial breadth): repeated tests show lasting gains on held-out tasks against a matched control, with logged human help.",
+        "zh": "是从冻结使用跨入持久学习的关键台阶（初始广度另行并行报告）：需通过跨周期重复测试与“不更新对照”对比归因，并记录人工协助。"
+      },
+      "evidence": {
+        "en": "Candidate mechanisms: π*0.6, HIL-SERL, and AutoRT cover parts of the cycle, without establishing full L3 in public reports.",
+        "zh": "候选机制：π*0.6、HIL-SERL与AutoRT分别覆盖了数据采集或策略更新的一环，公开报告尚不足以完整通过L3检验。"
+      },
+      "works": [
+        {
+          "name": "π*0.6",
+          "url": "https://roboticsproceedings.org/rss22/p087.html",
+          "key": "pi06star2025"
+        },
+        {
+          "name": "HIL-SERL",
+          "url": "https://doi.org/10.1126/scirobotics.ads5033",
+          "key": "luo2024hilserl"
+        },
+        {
+          "name": "AutoRT",
+          "url": "https://arxiv.org/abs/2401.12963",
+          "key": "google2024autort"
+        }
+      ]
+    },
+    {
+      "id": "L4",
+      "name": {
+        "en": "Lifelong Intelligence",
+        "zh": "终身智能"
+      },
+      "lead": {
+        "en": "Accumulate and retain skills.",
+        "zh": "自主积累新技能并保留原有能力。"
+      },
+      "description": {
+        "en": "The system identifies learning needs and initiates cycles that build a lasting repertoire.",
+        "zh": "系统主动识别学习需求并发起学习周期，逐步积累可复用的技能库。"
+      },
+      "distinction": {
+        "en": "New skill families are added through self-initiated learning; independent tests verify that earlier skills remain usable.",
+        "zh": "通过自主发起的学习新增技能类别，并用独立测试检验此前已有技能是否依然可用。"
+      },
+      "evidence": {
+        "en": "Research goal: Voyager proposes goals in Minecraft while LYRA reuses manipulation code under human-chosen tasks, without yet establishing physical L4 with retention checks.",
+        "zh": "研究目标：Voyager在虚拟环境中自主选题并沉淀技能，LYRA在真机中由人选题并复用操作代码；二者尚未在物理系统中同时完成自选主题与保留核验。"
+      },
+      "works": [
+        {
+          "name": "Voyager",
+          "url": "https://openreview.net/forum?id=ehfRiF0R3a",
+          "key": "wang2023voyager"
+        },
+        {
+          "name": "LYRA",
+          "url": "https://doi.org/10.1109/LRA.2026.3744999",
+          "key": "lyra2025"
+        }
+      ]
+    },
+    {
+      "id": "L5",
+      "name": {
+        "en": "Embodied AGI",
+        "zh": "具身 AGI"
+      },
+      "lead": {
+        "en": "Improve how future learning works.",
+        "zh": "改进今后的学习方式。"
+      },
+      "description": {
+        "en": "The system revises how it collects experience, trains, tests updates, or adapts its model, data, and hardware setup for learning.",
+        "zh": "系统修订采集经验、训练更新、评测验收的方法，或调适面向学习的模型、数据与硬件配置。"
+      },
+      "distinction": {
+        "en": "Revisions benefit subsequent learning cycles and fresh learners on unfamiliar failures, validated on the integrated physical system.",
+        "zh": "修订后的学习流程应在新的学习者与未见过失败上带来收益，并在完整物理系统中完成验证。"
+      },
+      "evidence": {
+        "en": "Research target: ENPIRE uses physical trials to update policies and training code, without yet running a matched fresh-learner L5 evaluation.",
+        "zh": "研究目标：ENPIRE探索了利用真机试验修改策略与训练代码，但尚未在未见过问题上用全新学习者进行匹配L5对照评测。"
+      },
+      "works": [
+        {
+          "name": "ENPIRE",
+          "url": "https://openreview.net/forum?id=0cK9Wf9Eeq",
+          "key": "enpire2026"
+        }
+      ]
+    }
+  ],
+  "world_models": [
+    {
+      "name": "DayDreamer",
+      "url": "https://proceedings.mlr.press/v205/wu23c.html",
+      "key": "wu2022daydreamer",
+      "prediction": {
+        "en": "Latent state transitions and rewards; sensory reconstruction trains the representation.",
+        "zh": "预测潜状态转移与奖励，并通过感知重建训练表征。"
+      },
+      "control": {
+        "en": "Imagined latent trajectories train the policy and critic. During execution, observations update the latent state used for action selection.",
+        "zh": "在潜空间想象轨迹中训练策略与价值网络；执行时依据新观测更新潜状态并据此决策动作。"
+      },
+      "setting": {
+        "en": "Learns from interaction on separate physical locomotion, visual pick-and-place, and navigation tasks.",
+        "zh": "在真实机器人的交互经验中训练，分别完成运动、视觉抓放与导航实验。"
+      }
+    },
+    {
+      "name": "SuperMimic",
+      "url": "https://arxiv.org/abs/2610.28480",
+      "key": "liao2026supermimic",
+      "prediction": {
+        "en": "State dynamics conditioned on simulator context.",
+        "zh": "以模拟器上下文为条件学习状态动力学。"
+      },
+      "control": {
+        "en": "Policy gradients pass through short model rollouts during training. The deployed controller tracks motion goals from proprioception.",
+        "zh": "训练期策略梯度穿越学到模型中的短轨迹展开；部署控制器依据本体感知跟踪运动目标。"
+      },
+      "setting": {
+        "en": "Learns from simulated transitions and reference motions. Evaluated on flat ground in simulation and demonstrated on a Unitree G1.",
+        "zh": "基于仿真状态转移与参考动作学习；完成平地仿真评测与Unitree G1实体演示。"
+      }
+    },
+    {
+      "name": "DSWAM",
+      "url": "https://arxiv.org/abs/2607.04927",
+      "key": "dswam2026",
+      "prediction": {
+        "en": "Future visual tokens.",
+        "zh": "未来视觉token预测。"
+      },
+      "control": {
+        "en": "Video prediction supervises training. At inference the executor outputs actions directly, with optional subtask planning.",
+        "zh": "视频预测作为训练期的辅助监督；推理时执行器直接输出动作，并可选配子任务规划器。"
+      },
+      "setting": {
+        "en": "Trained on demonstrations. Bimanual simulation, hardware folding with the planner disabled, and a sorting study.",
+        "zh": "基于示范训练；涵盖双臂仿真、关闭规划器的真机折叠，以及分拣实验。"
+      }
+    },
+    {
+      "name": "VPP2",
+      "url": "https://arxiv.org/abs/2610.10270",
+      "key": "vpp22026",
+      "prediction": {
+        "en": "Features from a distilled, instruction-conditioned video predictor.",
+        "zh": "来自蒸馏后指令条件视频预测器的特征。"
+      },
+      "control": {
+        "en": "An action expert uses predicted video features to produce action chunks at inference.",
+        "zh": "动作专家在推理阶段利用预测的视频特征生成动作块。"
+      },
+      "setting": {
+        "en": "Video pretraining uses human and robot recordings. The action expert learns from robot actions. Tested on a seen ALOHA embodiment and in simulation.",
+        "zh": "视频预训练结合人类与机器人视频；动作专家基于机器人动作学习，并在已知ALOHA本体真机及仿真中测试。"
+      }
+    }
+  ],
+  "technical_groups": [
+    {
+      "id": "substrate",
+      "paper_section": "3.2",
+      "title": {
+        "en": "Embodied Execution and Sensing",
+        "zh": "具身执行与感知"
+      },
+      "summary": {
+        "en": "Policies, affordances, hardware bodies, and multimodal interaction execute work, expose failure signals, and define where an update can land.",
+        "zh": "策略、空间可供性、机器人本体与全模态交互负责执行任务、暴露失败信号，并决定更新能够落在哪一层。"
+      }
+    },
+    {
+      "id": "produce",
+      "paper_section": "3.3",
+      "title": {
+        "en": "Producing an Update",
+        "zh": "产生更新"
+      },
+      "summary": {
+        "en": "Where experience comes from, how world models and simulators expand practice, and the adaptation procedures that turn experience into candidate changes.",
+        "zh": "经验从何而来、世界模型与仿真如何扩展练习空间，以及把经验转化为候选改动的各种自改进机制。"
+      }
+    },
+    {
+      "id": "verify",
+      "paper_section": "3.4",
+      "title": {
+        "en": "Verifying an Update",
+        "zh": "验证更新"
+      },
+      "summary": {
+        "en": "How to test whether a retained change improves later jobs under a matched control and keep trials and releases safe.",
+        "zh": "如何用独立保留测试与匹配对照检验改动是否在长期中真正奏效，并在试运行与发布前守住安全边界。"
+      }
+    },
+    {
+      "id": "keep",
+      "paper_section": "3.5",
+      "title": {
+        "en": "Keeping an Update",
+        "zh": "保留更新"
+      },
+      "summary": {
+        "en": "How memory and continual learning carry validated updates across shifts while preserving earlier skills.",
+        "zh": "记忆机制与持续学习如何把通过验证的改进带进后续班次，同时防止已有技能悄然退化。"
+      }
+    }
+  ],
+  "technical_routes": [
+    {
+      "id": "policies",
+      "group": "substrate",
+      "paper_section": "3.2.1",
+      "title": {
+        "en": "Generalist Policies and Their Deployment",
+        "zh": "通用策略与部署"
+      },
+      "question": {
+        "en": "How are actions chosen, and how fast can the robot react?",
+        "zh": "动作如何生成？机器人能以多快速度响应？"
+      },
+      "summary": {
+        "en": "Direct VLA control (discrete tokens, flow matching, diffusion), world action models integrating prediction, and VLM-driven harnesses invoking tools or skills differ in where updates land and in end-to-end latency.",
+        "zh": "直接输出动作的VLA策略、融合预测的世界动作模型（WAM），以及驱动工具/技能的VLM执行框架，在可更新部位与端到端延迟上各有取舍。"
+      },
+      "use_when": {
+        "en": "Match precision and feedback frequency to the task; fix the action interface, feedback, and timing budget when comparing updates.",
+        "zh": "先满足任务对运动精度和反馈频率的要求；比较更新效果时须固定动作接口、观测反馈与时延预算。"
+      },
+      "open_question": {
+        "en": "How can asynchronous planning stay consistent with a physical scene that continues moving during inference?",
+        "zh": "当物理场景在推理期间继续变化时，异步规划怎样与当前现场状态保持一致？"
+      },
+      "works": [
+        {
+          "name": "OpenVLA",
+          "url": "https://proceedings.mlr.press/v270/kim25c.html",
+          "key": "kim2024openvla"
+        },
+        {
+          "name": "π0",
+          "url": "https://roboticsproceedings.org/rss21/p010.html",
+          "key": "black2024pi0"
+        },
+        {
+          "name": "RoboHarness",
+          "url": "https://arxiv.org/abs/2610.14018v2",
+          "key": "roboharness2026"
+        }
+      ]
+    },
+    {
+      "id": "grounding-motion",
+      "group": "substrate",
+      "paper_section": "3.2.2",
+      "title": {
+        "en": "Affordances and Executable Motion",
+        "zh": "可供性与可执行运动"
+      },
+      "question": {
+        "en": "Where can an action work, and how do we verify its physical outcome?",
+        "zh": "动作在何处可行？执行后如何核验真实结果？"
+      },
+      "summary": {
+        "en": "A decision becomes executable only when visual grounding identifies a contact target, motion planning finds a reachable collision-free path, and an independent outcome check confirms success rather than just trajectory completion.",
+        "zh": "语义决策必须经过接触目标定位、可达无碰撞路径规划与独立物理结果核验，三者缺一皆可能成为失败根源。"
+      },
+      "use_when": {
+        "en": "Refresh 3D geometry when the scene changes; gather a new viewpoint or interactive probe before grasping when key cues are occluded.",
+        "zh": "场景变化时刷新几何信息；关键接触区域被遮挡时先换视角观测或主动试探。"
+      },
+      "open_question": {
+        "en": "How should a robot distinguish a wrong contact target, an infeasible motion, and a finished trajectory that failed the physical goal?",
+        "zh": "系统如何准确区分目标选错、运动不可行，以及“轨迹执行完但任务未完成”这三类失败？"
+      },
+      "works": [
+        {
+          "name": "GroundingPI",
+          "url": "https://arxiv.org/abs/2609.39601",
+          "key": "yu2026groundingpi"
+        },
+        {
+          "name": "VoxPoser",
+          "url": "https://proceedings.mlr.press/v229/huang23b.html",
+          "key": "huang2023voxposer"
+        },
+        {
+          "name": "ReKep",
+          "url": "https://proceedings.mlr.press/v270/huang25g.html",
+          "key": "huang2024rekep"
+        },
+        {
+          "name": "GraspGen",
+          "url": "https://research.nvidia.com/labs/lpr/publication/murali2026graspgen/",
+          "key": "murali2025graspgen"
+        },
+        {
+          "name": "cuRobo",
+          "url": "https://arxiv.org/abs/2310.17274",
+          "key": "sundaralingam2023curobo"
+        }
+      ]
+    },
+    {
+      "id": "embodiment",
+      "group": "substrate",
+      "paper_section": "3.2.3",
+      "title": {
+        "en": "Embodiment, Dexterous Manipulation, and Robot Systems",
+        "zh": "本体、灵巧操作与机器人系统"
+      },
+      "question": {
+        "en": "How do hardware geometry, sensing, and human interfaces limit learned skills?",
+        "zh": "硬件形态、传感配置与人机接口怎样约束所学技能？"
+      },
+      "summary": {
+        "en": "Hand kinematics, whole-body coordination, multi-robot division of labor, and wear/calibration drift shape what a skill can sense and reach; a hardware or calibration change can quietly break cached grasps.",
+        "zh": "灵巧手结构、移动与全身协同、多机协作乃至夹爪磨损与相机标定漂移，都会影响策略的可达与可感范围；硬件变化可能使既有技能失效。"
+      },
+      "use_when": {
+        "en": "Hold hardware and calibration fixed across A/B comparisons, or explicitly record hardware changes and separate operator adaptation from robot learning.",
+        "zh": "比较更新前后效果时应固定硬件与标定状态，或如实记录硬件变动，区分“人变熟练了”还是“机器人进步了”。"
+      },
+      "open_question": {
+        "en": "How can learned behavior survive sensor drift, worn hardware, and embodiment changes without starting over from scratch?",
+        "zh": "当标定、耗材磨损或本体形态变化时，怎样延续已有经验而不必彻底重学？"
+      },
+      "works": [
+        {
+          "name": "LEAP Hand",
+          "url": "https://roboticsproceedings.org/rss19/p089.html",
+          "key": "shaw2023leap"
+        },
+        {
+          "name": "TouchBridge",
+          "url": "https://arxiv.org/abs/2610.40349",
+          "key": "zhang2026touchbridge"
+        },
+        {
+          "name": "LiReN",
+          "url": "https://proceedings.mlr.press/v270/stachowicz25a.html",
+          "key": "stachowicz2025lifelong"
+        },
+        {
+          "name": "Mobile manipulation RL",
+          "url": "https://proceedings.mlr.press/v270/mendonca25a.html",
+          "key": "mendonca2025continuously"
+        }
+      ]
+    },
+    {
+      "id": "interaction",
+      "group": "substrate",
+      "paper_section": "3.2.4",
+      "title": {
+        "en": "Multimodal Perception, Interaction, and Tools",
+        "zh": "全模态感知、交互与工具"
+      },
+      "question": {
+        "en": "Which object, person, or correction is meant, and what did contact reveal?",
+        "zh": "指令指向谁、哪个物体、哪次纠偏？接触反馈又说明了什么？"
+      },
+      "summary": {
+        "en": "Robots need audio-visual speaker attribution, ambiguity resolution, streaming interruption for urgent corrections, callable tools/primitives, and tactile/force sensing to detect slip or outcome errors missed by vision.",
+        "zh": "系统需结合视听线索辨别说话者、在指代歧义时主动澄清、支持流式打断与工具调用，并借助触觉与力反馈捕获纯视觉易漏的打滑与接触状态。"
+      },
+      "use_when": {
+        "en": "Ask for clarification when user intent is ambiguous; collect new physical observations or contact readings when action outcomes are uncertain.",
+        "zh": "用户意图不明时向人澄清；动作后果不确定时，通过新增物理观测或接触传感来确认。"
+      },
+      "open_question": {
+        "en": "How should a robot reconcile conflicting modalities and distinguish a one-time correction from an instruction meant to persist across shifts?",
+        "zh": "多模态信号冲突时如何裁决？怎样区分“只生效这一次的纠偏”与“今后班次也要遵守的新规范”？"
+      },
+      "works": [
+        {
+          "name": "VITA",
+          "url": "https://arxiv.org/abs/2408.05211",
+          "key": "yao2024vita"
+        },
+        {
+          "name": "FACT",
+          "url": "https://arxiv.org/abs/2610.19155",
+          "key": "cao2026fact"
+        },
+        {
+          "name": "Code as Policies",
+          "url": "https://doi.org/10.1109/ICRA48891.2023.10160591",
+          "key": "liang2023cap"
+        },
+        {
+          "name": "ReAct",
+          "url": "https://openreview.net/forum?id=WE_vluYUL-X",
+          "key": "yao2022react"
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "group": "produce",
+      "paper_section": "3.3.1",
+      "title": {
+        "en": "Data Collection and Autonomous Practice",
+        "zh": "数据采集与自主练习"
+      },
+      "question": {
+        "en": "Which of the four experience sources produced each trial, and at what human cost?",
+        "zh": "试验来自哪类经验来源？背后隐藏了多少人工工作？"
+      },
+      "summary": {
+        "en": "Robots draw on four experience sources—human demonstrations, generated experience, autonomous practice, and targeted corrections—trading lower operator labor per trajectory against how closely trials match real deployment failures.",
+        "zh": "机器人经验来自四大来源：人工示范、生成经验、自主练习与针对性纠偏；来源越贴近真实故障现场，越受限于机器人时间、自动重置与人类介入成本。"
+      },
+      "use_when": {
+        "en": "Report robot time alongside demonstration hours, scene resets between attempts, and intervention/takeover counts for every source used.",
+        "zh": "按来源分别统计机器人运行时长、人工示教时长、场景重置次数与纠偏接管次数，避免把人工功劳混算为自主进步。"
+      },
+      "open_question": {
+        "en": "How can a robot recover from failures, reset its workspace safely, and select informative practice goals without stalling?",
+        "zh": "如何让机器人在低人工监督下自主完成试错恢复、场景重置并挑选最具信息量的练习目标？"
+      },
+      "works": [
+        {
+          "name": "DROID",
+          "url": "https://roboticsproceedings.org/rss20/p120.html",
+          "key": "khazatsky2024droid"
+        },
+        {
+          "name": "MimicGen",
+          "url": "https://proceedings.mlr.press/v229/mandlekar23a.html",
+          "key": "mimicgen2023"
+        },
+        {
+          "name": "AutoRT",
+          "url": "https://arxiv.org/abs/2401.12963",
+          "key": "google2024autort"
+        },
+        {
+          "name": "RaC",
+          "url": "https://doi.org/10.1109/TRO.2026.3706552",
+          "key": "hu2026rac"
+        }
+      ]
+    },
+    {
+      "id": "world-models",
+      "group": "produce",
+      "paper_section": "3.3.2",
+      "title": {
+        "en": "World Models and Simulated Experience",
+        "zh": "世界模型与仿真经验"
+      },
+      "question": {
+        "en": "How does prediction expand practice before hardware trials—and survive hardware checks?",
+        "zh": "预测如何在上真机前扩展练习？改动又如何通过真机检验？"
+      },
+      "summary": {
+        "en": "Latent dynamics (DayDreamer), differentiable state models (SuperMimic), action-conditioned video models, parallel physics simulators, and tactile simulation make exploration cheaper, while visual/contact gaps still require real-robot validation.",
+        "zh": "潜动力学、可微状态模型、视频预测、大规模并行物理仿真与触觉仿真能低成本放大试错空间，但仿真与现实之间的视觉和接触偏差仍须由真机实验把关。"
+      },
+      "use_when": {
+        "en": "Match the predictive interface to the control loop, and test revised simulators or policies back on fixed hardware conditions.",
+        "zh": "根据控制环路需求选择预测接口；当现实观测推动仿真或世界模型修订后，仍须在固定真机条件下对比旧版与新版策略。"
+      },
+      "open_question": {
+        "en": "Which predicted dynamics transfer reliably to physical contact, and how should new physical failures revise the practice simulator?",
+        "zh": "哪些预测动力学能可靠迁移到真实接触？新发现的物理失败应如何及时修正练习模型？"
+      },
+      "works": [
+        {
+          "name": "DayDreamer",
+          "url": "https://proceedings.mlr.press/v205/wu23c.html",
+          "key": "wu2022daydreamer"
+        },
+        {
+          "name": "SuperMimic",
+          "url": "https://arxiv.org/abs/2610.28480",
+          "key": "liao2026supermimic"
+        },
+        {
+          "name": "VLA-RFT",
+          "url": "https://arxiv.org/abs/2510.00406",
+          "key": "vlarft2025"
+        }
+      ]
+    },
+    {
+      "id": "improvement",
+      "group": "produce",
+      "paper_section": "3.3.3",
+      "title": {
+        "en": "Self-Improvement of Data, Harnesses, and Learning Procedures",
+        "zh": "数据、执行框架与学习流程的自改进"
+      },
+      "question": {
+        "en": "How much of the system is updated—data, policy weights, execution code, or the learner itself?",
+        "zh": "经验究竟更新了系统的哪一层——数据、策略权重、执行代码，还是学习流程本身？"
+      },
+      "summary": {
+        "en": "Updates span selecting better rollouts, learning residual controllers or precision stages, evolving external harnesses/skill libraries with weights frozen, and rewriting training or reward procedures (pointing toward L5).",
+        "zh": "改进颗粒度由浅入深：调整经验采样、在合规控制上叠加残差/关键阶段策略、在冻结权重外改写协同与技能代码，乃至修改奖励函数或训练流程本身（指向L5）。"
+      },
+      "use_when": {
+        "en": "Isolate the updated component with a matched control; when changing the learning rule itself, test the new procedure on fresh learners.",
+        "zh": "对所修改的部件做匹配控制对照；若改动了学习或练习规则本身，应在全新学习者与未见任务上检验其收益。"
+      },
+      "open_question": {
+        "en": "Which retained change truly caused the gain, what human oversight was needed, and do revised procedures accelerate future learners?",
+        "zh": "增益究竟源自哪一项持久改动？其间人工把关成本几何？修订后的流程能否真正加速后续新学习者？"
+      },
+      "works": [
+        {
+          "name": "HIL-SERL",
+          "url": "https://doi.org/10.1126/scirobotics.ads5033",
+          "key": "luo2024hilserl"
+        },
+        {
+          "name": "π*0.6",
+          "url": "https://roboticsproceedings.org/rss22/p087.html",
+          "key": "pi06star2025"
+        },
+        {
+          "name": "ENPIRE",
+          "url": "https://openreview.net/forum?id=0cK9Wf9Eeq",
+          "key": "enpire2026"
+        },
+        {
+          "name": "Eureka",
+          "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/70c26937fbf3d4600b69a129031b66ec-Abstract-Conference.html",
+          "key": "eureka2023"
+        }
+      ]
+    },
+    {
+      "id": "evaluation",
+      "group": "verify",
+      "paper_section": "3.4.1",
+      "title": {
+        "en": "Evaluating Improvement over Time",
+        "zh": "面向长期变化的评测"
+      },
+      "question": {
+        "en": "Did the update genuinely improve later held-out jobs under a fair comparison?",
+        "zh": "在公平对照下，此次更新是否在后续未练习任务上带来真实改善？"
+      },
+      "summary": {
+        "en": "Rigorous evaluation separates diagnosis from held-out confirmation, interleaves updated and matched-control trials on shared testbeds, tracks stage-level failure modes with paired uncertainty, and keeps scoring independent of the updater.",
+        "zh": "严谨评测须将“诊断试验”与“独立确认样本”分开，在相同现场条件与周期内交叉测试更新版与冻结对照版，报告分段失败模式与配对不确定度，并防止学习器迎合自检指标。"
+      },
+      "use_when": {
+        "en": "Pair updated vs. frozen control runs over later shifts, retest earlier skills, reset scene and transient state between episodes, and blind outcome scoring.",
+        "zh": "在后续班次中交叉运行更新版与冻结对照版，复测原有技能，每次试验间彻底复原场景与临时状态，并确保判定器独立。"
+      },
+      "open_question": {
+        "en": "How can continuous evaluation catch subtle regressions and hidden human help without overfitting test suites over repeated runs?",
+        "zh": "长期反复评测如何在不导致测试集过拟合的前提下，持续暴露能力退化与隐性人工干预？"
+      },
+      "works": [
+        {
+          "name": "LIBERO",
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/8c3c666820ea055a77726d66fc7d447f-Abstract-Datasets_and_Benchmarks.html",
+          "key": "liu2023libero"
+        },
+        {
+          "name": "RoboArena",
+          "url": "https://proceedings.mlr.press/v305/atreya25a.html",
+          "key": "atreya2025roboarena"
+        },
+        {
+          "name": "RoboColosseum",
+          "url": "https://arxiv.org/abs/2611.02497",
+          "key": "nguyen2026robocolosseum"
+        },
+        {
+          "name": "vla-eval",
+          "url": "https://arxiv.org/abs/2603.13966",
+          "key": "vlaeval2026"
+        },
+        {
+          "name": "Embodied First Exam",
+          "url": "https://arxiv.org/abs/2611.12177",
+          "key": "wang2026embodiedfirstexam"
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "group": "verify",
+      "paper_section": "3.4.2",
+      "title": {
+        "en": "Safety of Learning Systems",
+        "zh": "学习系统的安全"
+      },
+      "question": {
+        "en": "Are admission bounds, runtime overrides, and release checks protected as the robot changes?",
+        "zh": "机器人自我修改时，试运行准入、运行时接管与发布前复检这三道防线是否依然有效？"
+      },
+      "summary": {
+        "en": "Safety for an updating robot requires three independent checkpoints—before admitting a physical practice trial, while actions execute under changing conditions, and before releasing a candidate update—plus logging every guard intervention.",
+        "zh": "学习系统的安全需要三道关口：物理试错前的准入边界、执行中应对突变与异步延迟的实时干预护栏，以及更新发布前的失效与接管复检，并把护栏介入次数如实计入评估记录。"
+      },
+      "use_when": {
+        "en": "Keep safety monitors, force/proximity limits, and interruption channels isolated from the learner; pair rollouts with sensor-loss or delay stress checks before release.",
+        "zh": "将安全监控器、力与安全距离阈值及急停/打断权限与学习模块隔离；发布前必须测试传感失灵或指令延迟等受控故障情形。"
+      },
+      "open_question": {
+        "en": "How can autonomous practice remain informative and safe when software rollback cannot undo physical damage?",
+        "zh": "当软件回滚无法撤销已经造成的物理损伤时，自主探索如何在安全性与学习效率间取得平衡？"
+      },
+      "works": [
+        {
+          "name": "Safe policy improvement",
+          "url": "https://proceedings.mlr.press/v97/laroche19a.html",
+          "key": "laroche2019spi"
+        },
+        {
+          "name": "SafeVLA",
+          "url": "https://doi.org/10.52202/085713-5128",
+          "key": "zhang2025safevla"
+        },
+        {
+          "name": "RoboPAIR",
+          "url": "https://doi.org/10.1109/ICRA55743.2025.11128119",
+          "key": "robey2025robopair"
+        }
+      ]
+    },
+    {
+      "id": "memory",
+      "group": "keep",
+      "paper_section": "3.5.1",
+      "title": {
+        "en": "Memory and In-Context Adaptation",
+        "zh": "记忆与上下文适应"
+      },
+      "question": {
+        "en": "What should survive the current episode, and what must be replaced when the scene changes?",
+        "zh": "当前任务结束后，哪些经验值得长期保留？场景变化后哪些旧事实必须作废？"
+      },
+      "summary": {
+        "en": "Transient scene memory tracks changing object states, whereas procedural memory and skill libraries carry reusable ways of acting across shifts—helping even frozen models when matched controls isolate the new entry.",
+        "zh": "动态场景记忆追踪易变的物体位置与环境事实，程序性记忆与技能库则跨班次沉淀可复用做法；即使底座权重冻结，只要对照屏蔽新增记忆条目即可检验持久学习增益。"
+      },
+      "use_when": {
+        "en": "Separate volatile scene state from reusable skills; version every retained routine with its tool, gripper, calibration, and policy dependencies.",
+        "zh": "将易变的环境状态记录与可复用技能清晰分离，并为每条保留程序标注其依赖的工具、夹爪、标定与策略版本。"
+      },
+      "open_question": {
+        "en": "When should outdated experience be retired, and how can growing skill libraries remain fast and reliable to retrieve?",
+        "zh": "过时经验何时应当淘汰或覆盖？规模持续膨胀的记忆库如何保持精准检索而不引入误导？"
+      },
+      "works": [
+        {
+          "name": "DynaMem",
+          "url": "https://doi.org/10.1109/ICRA55743.2025.11127619",
+          "key": "dynamem2024"
+        },
+        {
+          "name": "Voyager",
+          "url": "https://openreview.net/forum?id=ehfRiF0R3a",
+          "key": "wang2023voyager"
+        },
+        {
+          "name": "HiMe",
+          "url": "https://proceedings.mlr.press/v306/ji26k.html",
+          "key": "hime2025"
+        },
+        {
+          "name": "Ella",
+          "url": "https://arxiv.org/abs/2506.24019",
+          "key": "ella2025"
+        },
+        {
+          "name": "RoboScript",
+          "url": "https://arxiv.org/abs/2611.12885",
+          "key": "fang2026roboscript"
+        }
+      ]
+    },
+    {
+      "id": "continual",
+      "group": "keep",
+      "paper_section": "3.5.2",
+      "title": {
+        "en": "Continual Learning and Retention",
+        "zh": "持续学习与能力保留"
+      },
+      "question": {
+        "en": "How do earlier skills survive as new tasks and hardware tweaks are learned?",
+        "zh": "在不断学习新任务与适应微调的过程中，如何确保此前已有技能不悄悄退化？"
+      },
+      "summary": {
+        "en": "Experience replay, parameter consolidation, modular adapters (such as CLARE), and conflict-aware replay (such as OpenJar Memory Anchors) combat forgetting—yet hardware studies show extra optimization or shared objects can still degrade prior skills if each checkpoint is not retested.",
+        "zh": "经验回放、权重固化、模块化适配器与面向冲突样本的记忆锚点都在试图抑制遗忘；但真机实验反复证明，额外微调或外观相近但动作相反的新任务仍可能破坏旧能力，发布前必须逐版本物理复测。"
+      },
+      "use_when": {
+        "en": "First retest earlier tasks that share objects, tools, or motions with the new skill (where lid-turning–like conflicts arise), then check a wider baseline set.",
+        "zh": "优先复测与新技能共享物体、工具或关键动作段的旧任务（动作冲突最易在此暴露），并随更新轮次定期抽检更大范围的基础任务集。"
+      },
+      "open_question": {
+        "en": "How can a system choose an affordable subset of earlier skills to retest after every update while still catching cross-task interference on hardware?",
+        "zh": "随着技能库不断扩大，怎样以可控代价挑选最具诊断力的旧任务子集来及时捕获冲突退化？"
+      },
+      "works": [
+        {
+          "name": "GEM",
+          "url": "https://arxiv.org/abs/1706.08840",
+          "key": "lopezpaz2017gem"
+        },
+        {
+          "name": "EWC",
+          "url": "https://doi.org/10.1073/pnas.1611835114",
+          "key": "kirkpatrick2017ewc"
+        },
+        {
+          "name": "Never Stop Learning",
+          "url": "https://arxiv.org/abs/2004.10190",
+          "key": "julian2021neverstop"
+        },
+        {
+          "name": "Memory Anchors",
+          "url": "https://openreview.net/forum?id=dSbtHPqFj9",
+          "key": "du2026memoryanchors"
+        },
+        {
+          "name": "CLARE",
+          "url": "https://doi.org/10.1109/LRA.2026.3693992",
+          "key": "clare2026"
+        }
+      ]
+    }
+  ],
+  "roadmap_loops": [
+    {
+      "id": "l2l3",
+      "from": "L2",
+      "to": "L3",
+      "name": {
+        "en": "Experience loop",
+        "zh": "经验闭环"
+      },
+      "paper_section": "4.1",
+      "goal": {
+        "en": "Keep gains from operating experience",
+        "zh": "把日常运行经验变成持久改进"
+      },
+      "test": {
+        "en": "Two identical checkpoints work interleaved shifts (plus an optional third offline-budget arm); hold-out tests isolate what the retained repair adds while logging robot time, compute, and human help.",
+        "zh": "从同一基线出发运行配对交互版与“不更新对照版”（并可增设同资源离线训练第三组），在后续保留任务上检验修复增益并全额记录人工时间与重置成本。"
+      }
+    },
+    {
+      "id": "l3l4",
+      "from": "L3",
+      "to": "L4",
+      "name": {
+        "en": "Memory loop",
+        "zh": "记忆闭环"
+      },
+      "paper_section": "4.2",
+      "goal": {
+        "en": "Add skills without losing earlier ones",
+        "zh": "自主扩展新技能且保留已有能力"
+      },
+      "test": {
+        "en": "The scheduler spots recurring bottlenecks (e.g., an empty parts feeder), schedules safe practice between shifts, versions accepted skills with hardware assumptions, and retests relied-upon earlier work.",
+        "zh": "学习调度器识别高频瓶颈（如上料器缺料）并安排安全班间练习；通过验收后带条件入库，同时对已有关键任务独立复测并核算节省的总人工工时。"
+      }
+    },
+    {
+      "id": "l4l5",
+      "from": "L4",
+      "to": "L5",
+      "name": {
+        "en": "Learner loop",
+        "zh": "学习器闭环"
+      },
+      "paper_section": "4.3",
+      "goal": {
+        "en": "Improve how the next skill is learned",
+        "zh": "改进未来学习新技能的方式"
+      },
+      "test": {
+        "en": "Compare old and revised practice, reward, or verification procedures from a shared start on matched fresh learners facing unfamiliar fixtures and failures, judged by an independent physical check.",
+        "zh": "将修订后的采样、奖励或验收流程交给相同起点的全新学习者，在未见过工装与故障上对比新旧流程效率与收益，并由独立物理检验裁决。"
+      }
+    }
+  ],
+  "case": {
+    "title": {
+      "en": "One failure, several possible repairs",
+      "zh": "同一次失败，对应几种截然不同的修复"
+    },
+    "label": {
+      "en": "Illustrative workbench scenario",
+      "zh": "工作台说明性案例"
+    },
+    "intro": {
+      "en": "A workbench robot repeatedly drops a replacement tool when returning it to storage at the end of a shift. Tracing this recurring failure across all three roadmap loops—and across transfer to another robot body (TEGI)—shows how perception, control, memory, learning, and verification fit together. This is a proposed experimental design, not a reported hardware trial.",
+      "zh": "工作台机器人在每班结束收纳替换工具时反复掉落。沿着这一反复出现的故障，依次推演经验闭环、记忆闭环、学习器闭环直至跨本体迁移（TEGI），可以看清感知、控制、记忆、学习与验收如何协同工作。这是用于说明协议的构想案例，而非已执行的真机实验结果。"
+    },
+    "steps": [
+      {
+        "title": {
+          "en": "Moved target: reobserve and refresh scene state",
+          "zh": "目标偏移：重新观测并刷新场景记录"
+        },
+        "text": {
+          "en": "If the tool shifted after planning, look again, update its pose with an observation timestamp, and replan. Refreshing a scene coordinate restores work immediately—it is not yet a learned skill repair.",
+          "zh": "若工具只是在规划拍照之后被碰歪，重新观测、带时间戳更新位姿并重新规划即可恢复。刷新场景事实有助于眼下执行，但不属于持久技能修复。"
+        }
+      },
+      {
+        "title": {
+          "en": "Occupied slot: pick another permitted storage location",
+          "zh": "储位被占：改选合规备选位置"
+        },
+        "text": {
+          "en": "If the tool is held securely but its default slot is blocked, choose another permitted storage position and update the task sequence. Promote this into a reusable placement rule only if later shifts confirm it.",
+          "zh": "若工具已抓稳而原储位被占，应改放至其他允许位置并记录场景变更；仅当后续多班反复遇到相似情形并经验证后，才沉淀为可复用规则。"
+        }
+      },
+      {
+        "title": {
+          "en": "Repeated slip: inspect gripper and adapt grasp/policy",
+          "zh": "反复打滑：排查夹爪并有界练习修复"
+        },
+        "text": {
+          "en": "When the grasp still slips across fresh observations, check the gripper hardware first, then collect contact trials under explicit space, force, and human-help budgets, retaining the tested repair against a matched control.",
+          "zh": "若重新观测后同一抓取仍反复打滑，先检查夹爪状态与接触条件，再在明确的空间、力阈值和人工预算下收集接触试验，并与冻结对照版交叉核验后保留新抓取或策略。"
+        }
+      },
+      {
+        "title": {
+          "en": "Finished motion outside storage: audit the outcome checker",
+          "zh": "轨迹完成却掉出储位：修订完成判定器"
+        },
+        "text": {
+          "en": "If a practice routine rewards simply reaching the slot coordinate even when the tool falls out, revise the completion check itself (L5) and test both the old and revised checks on matched fresh learners with independent scoring.",
+          "zh": "若练习判定只检查“手臂到达储位坐标”而放过工具滑落，就应升级判定准则本身（L5）：在全新学习者与未见工装上对比旧流程与新准则，并由独立物理检验裁判结果。"
+        }
+      },
+      {
+        "title": {
+          "en": "Retain dependencies and verify transfer across bodies",
+          "zh": "标注依赖并检验跨本体迁移（TEGI）"
+        },
+        "text": {
+          "en": "Store every accepted procedure with its tool family, gripper, and calibration bounds alongside a rollback version. When moving a skill or learning procedure to another body (Trans-Embodied General Intelligence), recheck target demonstrations, calibration, and prior-skill retention.",
+          "zh": "为通过验收的程序绑定工具族、夹爪型号与标定条件，并保留可秒级回滚的旧版本；若将技能或学习流程迁移到新本体（跨具身通用智能 TEGI），须如实报告新本体所需目标示范、标定成本及旧技能保留情况。"
+        }
+      }
+    ]
+  },
+  "reading_note": {
+    "en": "L0–L2 classify the fixed pre-deployment repertoire, whereas L3–L5 classify post-deployment learning regardless of initial task breadth. Always report task scope, test conditions, and human help separately from benchmark scores.",
+    "zh": "L0—L2刻画部署前已经固化下来的能力起点，L3—L5刻画部署后是否具备自主学习与演化能力，与初始广度正交。无论等级高低，任务范围、评测条件与人工协助均须与基准分数分开报告。"
+  },
+  "citation": {
+    "arxiv_id": "2612.05701",
+    "arxiv_url": "https://arxiv.org/abs/2612.05701",
+    "arxiv_pdf": "https://arxiv.org/pdf/2612.05701",
+    "submitted": "2026-12-03",
+    "published": "2026-12-04",
+    "authors": [
+      {"name": "Shiyu Huang", "affs": ["1", "‡"], "url": "https://huangshiyu13.github.io/"},
+      {"name": "Junjie He", "affs": ["8"]},
+      {"name": "Lianrui Fan", "affs": ["1"]},
+      {"name": "Qize Yu", "affs": ["3"]},
+      {"name": "Zetian Song", "affs": ["1", "3"]},
+      {"name": "Wenxuan Song", "affs": ["8"]},
+      {"name": "Ieng Hou U", "affs": ["1", "3"]},
+      {"name": "Peiyan Li", "affs": ["13"]},
+      {"name": "Yifan Xie", "affs": ["2"]},
+      {"name": "Jinkun Liu", "affs": ["2"]},
+      {"name": "Wen-Tse Chen", "affs": ["4"]},
+      {"name": "Ji Xie", "affs": ["4"]},
+      {"name": "Yue Chen", "affs": ["3"]},
+      {"name": "Yuran Wang", "affs": ["21"]},
+      {"name": "Kaixuan Wang", "affs": ["6"]},
+      {"name": "Hongming Chen", "affs": ["6"]},
+      {"name": "Jiadi You", "affs": ["6"]},
+      {"name": "Yiming Qin", "affs": ["11"]},
+      {"name": "Bowen Ping", "affs": ["3"]},
+      {"name": "Qiao Sun", "affs": ["17"]},
+      {"name": "Weijie Wang", "affs": ["15"]},
+      {"name": "Wenbo Zhang", "affs": ["22"]},
+      {"name": "Feng Chen", "affs": ["22"]},
+      {"name": "Akide Liu", "affs": ["14"]},
+      {"name": "Biao Wu", "affs": ["23"]},
+      {"name": "Haoxiao Wang", "affs": ["15"]},
+      {"name": "Chenyangguang Zhang", "affs": ["24"]},
+      {"name": "Feng Tian", "affs": ["7"]},
+      {"name": "Huichi Zhou", "affs": ["20"]},
+      {"name": "Yuxuan Huang", "affs": ["18"]},
+      {"name": "Lihui Niu", "affs": ["1"]},
+      {"name": "Jiangyou Zhu", "affs": ["1"]},
+      {"name": "Junjia Xu", "affs": ["1"]},
+      {"name": "Shuai Chen", "affs": ["1"]},
+      {"name": "Hanwu Liu", "affs": ["1"]},
+      {"name": "Jiaqi Zhang", "affs": ["3"]},
+      {"name": "Zeyu Zhang", "affs": ["5"]},
+      {"name": "Chang Liu", "affs": ["3"]},
+      {"name": "Zexi Li", "affs": ["7"]},
+      {"name": "Yifei Sun", "affs": ["15"]},
+      {"name": "Zizhe Xu", "affs": ["9"]},
+      {"name": "Jie Hu", "affs": ["9"]},
+      {"name": "Donny Y. Chen", "affs": ["14"]},
+      {"name": "Jiawang Bian", "affs": ["19"]},
+      {"name": "Chenjia Bai", "affs": ["12"]},
+      {"name": "Mengdi Xu", "affs": ["2"]},
+      {"name": "Yan Huang", "affs": ["13"]},
+      {"name": "Bin Fang", "affs": ["10"]},
+      {"name": "Yao Mu", "affs": ["16"]},
+      {"name": "Zhongyu Li", "affs": ["7"]},
+      {"name": "Xinhu Zheng", "affs": ["8"]},
+      {"name": "Haoang Li", "affs": ["8"]},
+      {"name": "Hongsheng Li", "affs": ["7"]},
+      {"name": "Jeff Schneider", "affs": ["4"]},
+      {"name": "Wenbo Ding", "affs": ["2"]},
+      {"name": "Ping Luo", "affs": ["6"]},
+      {"name": "Baoqiu Cui", "affs": ["1", "†"]}
+    ],
+    "affiliations": [
+      "Roban AI",
+      "Tsinghua University",
+      "Peking University",
+      "Carnegie Mellon University",
+      "University of California, Berkeley",
+      "The University of Hong Kong",
+      "CUHK",
+      "HKUST (Guangzhou)",
+      "Meituan",
+      "SynDexy Ltd.",
+      "Duke University",
+      "Gamma Robotics",
+      "Chinese Academy of Sciences",
+      "Monash University",
+      "Zhejiang University",
+      "Shanghai AI Lab",
+      "UMass Amherst",
+      "University of Liverpool",
+      "Nanyang Technological University",
+      "University College London",
+      "National University of Singapore",
+      "Adelaide University",
+      "University of Technology Sydney",
+      "ETH Zurich"
+    ],
+    "bibtex": "@misc{huang2026levelsembodiedintelligencevision,\n      title={Levels of Embodied Intelligence: A Vision and Roadmap toward Self-Evolving Robots},\n      author={Shiyu Huang and Junjie He and Lianrui Fan and Qize Yu and Zetian Song and Wenxuan Song and Ieng Hou U and Peiyan Li and Yifan Xie and Jinkun Liu and Wen-Tse Chen and Ji Xie and Yue Chen and Yuran Wang and Kaixuan Wang and Hongming Chen and Jiadi You and Yiming Qin and Bowen Ping and Qiao Sun and Weijie Wang and Wenbo Zhang and Feng Chen and Akide Liu and Biao Wu and Haoxiao Wang and Chenyangguang Zhang and Feng Tian and Huichi Zhou and Yuxuan Huang and Lihui Niu and Jiangyou Zhu and Junjia Xu and Shuai Chen and Hanwu Liu and Jiaqi Zhang and Zeyu Zhang and Chang Liu and Zexi Li and Yifei Sun and Zizhe Xu and Jie Hu and Donny Y. Chen and Jiawang Bian and Chenjia Bai and Mengdi Xu and Yan Huang and Bin Fang and Yao Mu and Zhongyu Li and Xinhu Zheng and Haoang Li and Hongsheng Li and Jeff Schneider and Wenbo Ding and Ping Luo and Baoqiu Cui},\n      year={2026},\n      eprint={2612.05701},\n      archivePrefix={arXiv},\n      primaryClass={cs.RO},\n      url={https://arxiv.org/abs/2612.05701}\n}"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "cutoff_exclusive": "2026-12-02",
+  "since_inclusive": "2010-01-01",
+  "search_fields": [
+    "title",
+    "abstract"
+  ],
+  "database_watermark": "2026-12-01",
+  "queries": {
+    "physical_robot": "{title abstract} : (\"robot learning\" OR \"robotic learning\" OR \"robot manipulation\" OR \"robotic manipulation\" OR \"robot grasping\" OR \"robotic grasping\" OR \"robot navigation\" OR \"robotic navigation\" OR \"humanoid robot\" OR \"humanoid robots\" OR \"vision language action\" OR \"robot control\" OR \"robotic control\")",
+    "embodied_agents": "{title abstract} : (\"embodied ai\" OR \"embodied intelligence\" OR \"embodied artificial intelligence\" OR \"embodied agent\" OR \"embodied agents\" OR \"vision language navigation\")",
+    "world_models": "{title abstract} : (\"world model\" OR \"world models\") AND {title abstract} : (robot* OR embodied OR \"physical intelligence\" OR \"physical ai\")",
+    "agent_memory": "{title abstract} : (\"long term memory\" OR \"agent memory\" OR \"agent memories\" OR \"memory augmented\" OR \"episodic memory\") AND {title abstract} : (\"language agent\" OR \"language agents\" OR \"llm agent\" OR \"llm agents\" OR \"embodied agent\" OR \"embodied agents\")",
+    "agent_tools": "{title abstract} : (\"tool use\" OR \"tool using\" OR \"tool learning\" OR \"tool augmented\") AND {title abstract} : (\"language agent\" OR \"language agents\" OR \"llm agent\" OR \"llm agents\" OR \"embodied agent\" OR \"embodied agents\")",
+    "agent_self_improvement": "{title abstract} : (\"recursive self improvement\" OR \"self improving agent\" OR \"self improving agents\" OR \"self improvement\" OR \"self evolving agent\" OR \"self evolving agents\") AND {title abstract} : (agent* OR robot* OR embodied)"
+  }
+}

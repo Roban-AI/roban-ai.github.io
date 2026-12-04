@@ -1,0 +1,103 @@
+name,org,year,category,level,generality,embodiments,notes,links
+ACT/ALOHA,Stanford,2023,IL,1,narrow,ALOHA arms,模仿学习 部署后冻结,https://arxiv.org/abs/2304.13705
+Diffusion Policy,Columbia,2023,IL,1,narrow,multi,扩散动作头,https://arxiv.org/abs/2303.04137
+QT-Opt,Google,2018,RL,1,narrow,arm,闭集抓取 RL 部署后冻结,https://arxiv.org/abs/1806.10293
+TossingBot,Google,2019,RL,1,narrow,arm,自监督残差物理 但冻结,https://arxiv.org/abs/1903.11239
+RT-1,Google,2022,IL,1,narrow,Mobile manipulator,多任务但离线冻结,https://arxiv.org/abs/2212.06817
+DreamerV3,Hafner,2023,world-model RL,1,per-env,multi,self-play 源于环境交互 但每任务单独训练且冻结,https://arxiv.org/abs/2301.04104
+BC-Z,Google,2022,IL,1.5,narrow,arm,语言条件零样本任务泛化 冻结,https://arxiv.org/abs/2202.02005
+RoboAgent,CMU/Meta,2023,IL,1.5,narrow,arm,38 任务多技能 同分布泛化,https://arxiv.org/abs/2309.01918
+PaLM-E,Google,2023,embodied VLM,2,narrow,arm+virtual,具身多模态规划器 非策略,https://arxiv.org/abs/2303.03378
+RT-2,Google DeepMind,2023,VLA,2,broad,Mobile manipulator,VLA 开山之作,https://arxiv.org/abs/2307.15818
+Octo,UC Berkeley,2024,VLA,2,broad,multi (Open X),开源通才策略,https://arxiv.org/abs/2405.12213
+OpenVLA,Stanford/UW,2024,VLA,2,broad,multi (Open X),7B 开源 VLA,https://arxiv.org/abs/2406.09246
+pi0,Physical Intelligence,2024,VLA,2,broad,multi,flow matching 动作头,https://arxiv.org/abs/2410.24164
+RDT-1B,Tsinghua,2024,VLA,2,broad,multi,双臂可微 Transformer,https://arxiv.org/abs/2410.07864
+GR-2,ByteDance,2024,VLA,2,broad,multi,视频预训练策略,https://arxiv.org/abs/2410.06158
+pi0-FAST,Physical Intelligence,2025,VLA,2,broad,multi,离散动作 tokenization 提速,https://arxiv.org/abs/2501.09747
+SmolVLA,HuggingFace,2025,VLA,2,broad,multi,450M 轻量开源 可本机微调,https://arxiv.org/abs/2506.01844
+Dita,-,2025,VLA,2,broad,multi,扩散 Transformer 扩展律,https://arxiv.org/abs/2503.19757
+FP3,-,2025,VLA,2,broad,multi,3D 基础策略,https://arxiv.org/abs/2503.08950
+EO-1,-,2025,VLA,2,broad,multi,开放统一具身基座,https://arxiv.org/abs/2508.21112
+ChatVLA,-,2025,VLA,2,broad,multi,统一理解与控制,https://arxiv.org/abs/2502.14420
+DeMaVLA,-,2026,VLA,2,broad,multi,可变形物体操作,https://arxiv.org/abs/2605.31286
+Facet-0,-,2026,VLA,2,narrow,multi,接触密集精确操作,https://arxiv.org/abs/2609.01596
+Helix,Figure AI,2025,VLA,2,narrow,Humanoid,人形 VLA 双系统架构(技术报告),https://www.figure.ai/news/helix
+GR00T N1,NVIDIA,2025,VLA,2,broad,Humanoid+multi,开源人形基座,https://arxiv.org/abs/2503.14734
+Gemini Robotics 1.5,Google DeepMind,2025,VLA,2,broad,multi,多模态基座衍生,https://deepmind.google/models/gemini-robotics/
+RoboCat,Google DeepMind,2023,self-improve,2.5,narrow,multi,多轮自生成数据训练 早期尝试,https://arxiv.org/abs/2306.11706
+pi0.5,Physical Intelligence,2025,VLA,2,broad,multi,开放世界泛化通才(异构协同训练;经验训练见pi*0.6),https://www.physicalintelligence.company/blog/pi05
+HIL-SERL,UC Berkeley,2024,RL,2.5,narrow,multi,真机人类反馈 RL 微调,https://arxiv.org/abs/2410.21845
+AutoRT,Google DeepMind,2024,fleet+FM,2.5,narrow,Mobile manipulators,车队数据采集与人工组织的协同微调 干预预算和完整归因待核,https://arxiv.org/abs/2401.12963
+ENPIRE,-,2026,self-improve,2.5,narrow,arm,真机 agentic 自我改进,https://arxiv.org/abs/2606.19980
+VLA-RFT,-,2025,RL finetune,2.5,narrow,arm,世界模型内RL微调 LIBERO仿真评测 无真机纵向协议,https://arxiv.org/abs/2510.00406
+DexFlyWheel,-,2025,data flywheel,2.5,narrow,Dexterous hands,灵巧操作自改进数据飞轮,https://arxiv.org/abs/2509.23829
+AdaDemo,-,2024,data engine,2.5,mid,multi,失败案例驱动的演示扩展,https://arxiv.org/abs/2404.07428
+GenSim,Autodesk/MIT,2023,data engine,2.5,narrow,sim,LLM 生成仿真任务,https://arxiv.org/abs/2310.01361
+Eureka,NVIDIA,2023,LLM reward,2.5,narrow,sim,LLM 演化奖励函数代码,https://arxiv.org/abs/2310.12931
+Voyager,NVIDIA,2023,LLM agent,2.5,narrow,Minecraft,技能库自扩展 虚拟具身边界案例,https://arxiv.org/abs/2305.16291
+CLARE,-,2026,continual VLA,2.5,narrow,multi,持续学习架构(非自主改进) 审计判定:不通过L3门槛,https://arxiv.org/abs/2601.09512
+Self-Evolving Humanoids,-,2026,position paper,n/a,narrow,Humanoid,立场论文非系统 经审计从矩阵移至组件带,https://arxiv.org/abs/2609.13236
+LYRA,TUM / NJU / BAAI / XYZ,2025,lifelong,3p,narrow,multi,人在环终身技能扩展,https://arxiv.org/abs/2509.18597
+HiMe,-,2026,memory,3p,narrow,multi,分层具身记忆+自我纠错,https://proceedings.mlr.press/v306/ji26k.html
+Ella,-,2025,lifelong memory,3p,narrow,virtual,终身记忆具身社交智能体,https://arxiv.org/abs/2506.24019
+Skill-Harness Evolution,-,2026,self-evolve,3p,narrow,virtual,技能挽具自进化,https://arxiv.org/abs/2608.11350
+Open X-Embodiment,coalition,2023,dataset,n/a,n/a,multi,百万+轨迹跨本体数据集,https://arxiv.org/abs/2310.08864
+Genie 3,Google DeepMind,2025,world model,n/a,n/a,n/a,交互式世界生成器 组件而非智能体,https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/
+COSMOS,NVIDIA,2025,world model,n/a,n/a,n/a,物理 AI 世界基座 组件,https://arxiv.org/abs/2501.03575
+V-JEPA 2,Meta,2025,representation,n/a,n/a,n/a,自监督视频世界表征 组件,https://arxiv.org/abs/2506.09985
+UniSim,Stanford/Google,2023,world model,n/a,n/a,n/a,交互式真实世界模拟器学习,https://arxiv.org/abs/2310.06114
+Ctrl-World,-,2025,world model,n/a,n/a,n/a,可控生成式机器人操作世界模型,https://arxiv.org/abs/2510.10125
+CLAP,-,2026,world model,n/a,n/a,n/a,跨本体视频世界模型 零样本物理模拟器,https://arxiv.org/abs/2608.27406
+SayCan,Google,2022,affordance grounding,2,narrow,Mobile manipulator,LLM 计划×亲和性价值函数 grounding,https://arxiv.org/abs/2204.01691
+VoxPoser,Stanford,2023,affordance grounding,2,narrow,arm,LLM 编译 3D 价值地图+MPC,https://arxiv.org/abs/2307.05973
+ReKep,Stanford,2024,affordance grounding,2,narrow,arm,VLM 关系关键点约束→操作,https://arxiv.org/abs/2409.01652
+Where2Act,Stanford,2021,affordance,n/a,n/a,n/a,铰接物体可操作性预测 组件,https://arxiv.org/abs/2101.02692
+VRB,CMU,2023,affordance,n/a,n/a,n/a,人类视频亲和性表征 组件,https://arxiv.org/abs/2304.08488
+RT-Affordance,Google DeepMind,2024,affordance,n/a,n/a,n/a,RT 栈的中间表示 组件,https://arxiv.org/abs/2411.02704
+AFUN,UCSD,2026,affordance,n/a,n/a,n/a,亲和性基础模型 组件,https://arxiv.org/abs/2606.02551
+Qwen-VLA,Alibaba Qwen,2026,VLA,2,broad,multi,统一 VLA+VLN 任务级建模,https://arxiv.org/abs/2605.30280
+RynnBrain 1.1,Alibaba DAMO,2026,embodied VLM,2,narrow,virtual,具身多模态理解与空间推理,https://arxiv.org/abs/2607.17977
+SuperNav,ZJU,2026,harness,2.5,narrow,Quadruped+sim,冻结 MLLM+导航技能/工具/记忆 无导航专项微调,https://arxiv.org/abs/2610.12126
+Harness VLA (RPent),RLinf,2026,harness,2.5,narrow,arm,harness技能与记忆更新 审计候选,https://arxiv.org/abs/2607.08448
+pi0.7,Physical Intelligence,2026,VLA,2.5,broad,multi,可操纵的通才基础模型 涌现能力,https://arxiv.org/abs/2604.15483
+GigaBrain-0.5M*,GigaAI,2026,VLA,2.5,broad,multi,世界模型RL训练的VLA,https://arxiv.org/abs/2602.12099
+KUAVO-VLA-1.0,乐聚机器人,2026,VLA,2,broad,humanoid+multi,乐聚 KUAVO 平台 VLA,https://model.lejurobot.com/kuavo-vla-1
+Isaac-0.5,Perceptron,2026,VLA,2,broad,humanoid+multi,Percepton Isaac 平台 VLA,https://www.perceptron.inc/blog/introducing-isaac-0-5
+τ0-VLA,Tau Lab,2026,VLA,2,broad,multi,tau-0 VLA,https://arxiv.org/abs/2608.16885
+TurboVLA,H-EmbodVis,2026,VLA,2,broad,multi,高速 VLA,https://arxiv.org/abs/2607.27205
+Xiaomi-Robotics-1,Xiaomi,2026,VLA,2,broad,multi,小米机器人 VLA 三档,https://arxiv.org/abs/2607.15330
+FabriVLA,Fabri,2026,VLA,2,narrow,arm,0.88B 轻量 VLA AAAI,https://arxiv.org/abs/2607.08575
+DM0.5,原力灵机 Dexmal,2026,VLA,2.5,broad,multi,RoboColiseum 四榜第一 双系统,https://github.com/dexmal/opendm
+LingBot-VLA 2.0,蚂蚁 Robbyant,2026,VLA,2,broad,multi,LingBot VLA 2.0,https://arxiv.org/abs/2607.06403
+Qwen-RobotManip,Alibaba Qwen,2026,VLA,2,broad,multi,Qwen 机器人操作,https://arxiv.org/abs/2606.17846
+Hy-Embodied-0.5-VLA,Tencent Tairos,2026,VLA,2,broad,multi,腾讯 Tairos 具身 VLA,https://arxiv.org/abs/2606.14409
+Wall-OSS-0.5,X Square Robot,2026,VLA,2,broad,multi,X2 机器人 VLA,https://arxiv.org/abs/2605.30877
+Era0,星动纪元 RobotEra,2026,VLA,2.5,narrow,unknown,RoboChallenge Table30查询时排名第一（2026-11-06） 未标为多任务模型,https://robochallenge.ai/
+StarVLA,StarVLA Team,2026,VLA,2,broad,multi,StarVLA,https://arxiv.org/abs/2604.05014
+GEN-1,Generalist AI,2026,VLA,2,broad,multi,Generalist AI GEN-1,https://generalistai.com/blog/gen-1
+Xiaomi-Robotics-0,Xiaomi,2026,VLA,2,broad,multi,小米机器人 VLA 初版,https://arxiv.org/abs/2602.12684
+Spirit-v1.5,Spirit AI,2026,VLA,2,narrow,multi,Spirit AI v1.5,https://huggingface.co/Spirit-AI-robotics/Spirit-v1.5
+GO-1,AgiBot,2025,VLA,2,broad,humanoid+multi,智元 GO-1,https://arxiv.org/abs/2503.06669
+RoboVLMs,Berkeley,2024,VLA,2,broad,multi,RoboVLMs 统一评测框架,https://arxiv.org/abs/2412.14058
+RISE,CowaRobot,2026,VLA,2,broad,multi,CowaRobot RISE,https://arxiv.org/abs/2608.20430
+LingBot-VA 2.0,蚂蚁 Robbyant,2026,VLA,2,broad,multi,LingBot VA 2.0,https://arxiv.org/abs/2607.08639
+ABot-M0,蚂蚁 amap-cvlab,2026,world action model,n/a,n/a,n/a,ABot-M0 前代,https://arxiv.org/abs/2602.11236
+GEN-0,Generalist AI,2025,VLA,2,broad,multi,Generalist AI GEN-0,https://generalistai.com/blog/gen-0
+ABot-M0.5,蚂蚁 amap-cvlab,2026,world action model,n/a,n/a,n/a,统一移动+操作 WAM,https://arxiv.org/abs/2607.00678
+WALL-WM,X Square Robot,2026,world model,n/a,n/a,n/a,事件边界处世界-动作建模,https://arxiv.org/abs/2606.01955
+EmbodiedEvo,Navers Lab / Einsia.ai / THU,2026,VLM+Harness,2.5,narrow,sim arms (RoboDojo),权重冻结的VLM编码智能体 环二自进化(Skills+Lessons) RoboDojo-Sim榜首,https://arxiv.org/abs/2610.18867
+ALOHA Unleashed,Stanford / CMU,2024,IL,1,narrow,ALOHA arms,扩散策略驱动的双手灵巧操作,https://arxiv.org/abs/2410.13126
+Zero2Skill,,2026,RL bootstrap,2.5,narrow,sim+real arms,自主采集-训练-部署闭环自举技能,https://arxiv.org/abs/2607.14047
+Learning While Deploying,,2026,fleet RL,2.5,broad,fleet arms,车队级部署时强化学习,https://arxiv.org/abs/2605.00416
+FIND,,2026,RL,2.5,narrow,real arms,针对弱项的真机自改进VLA,https://arxiv.org/abs/2609.32069
+EmbodiedSmith,,2026,data flywheel,2.5,narrow,sim,仿真递归自改进数据飞轮,https://arxiv.org/abs/2610.07969
+Zetta,,2026,harness,2.5,narrow,sim+real arms,冻结策略外的闭环harness自进化,https://arxiv.org/abs/2608.16590
+DynaMem,NYU / Meta,2024,spatial memory,2,narrow,real mobile manip,在线时空语义记忆 非静态场景2倍于静态基线,https://arxiv.org/abs/2411.04999
+ECHO,Xi'an Jiaotong Univ.,2026,memory,2.5,narrow,sim+real arms,VLA层级连续记忆 后台固化 LIBERO-Long较pi0基线+12.8分,https://arxiv.org/abs/2605.10993
+C-NAV,,2025,self-evolving nav,2.5,narrow,open-world nav,基准上的新类别持续学习与经验回放,https://arxiv.org/abs/2510.20685
+pi*0.6,Physical Intelligence,2025,RL(RECAP),2.5,mid,sim+real arms,RECAP部署经验训练 含人工干预 审计候选,https://arxiv.org/abs/2511.14759
+DayDreamer,Stanford / MPI,2022,online RL,1,narrow,quadruped+arm,真机在线RL 训练期学习 部署后冻结,https://arxiv.org/abs/2206.14176
+Gemini 4 Argon,Google DeepMind,2026,VLM+Harness,2.5,narrow,real arms (blog),冻结VLM 博客演示双环自我改进(仿真孪生造数据练VLA 56%→75%;真机自省58.9s→17.4s) 审计候选,https://developers.googleblog.com/gemini-4-argon-for-robotics/
+cuRobo,NVIDIA,2023,motion planning,n/a,n/a,arms and high-DoF robots,运动生成组件 含2026 cuRoboV2的动力学约束与深度融合距离场 不单独授予智能体等级,https://arxiv.org/abs/2310.17274
+GraspGen,NVIDIA,2025,grasp generation,n/a,n/a,Franka-Panda Robotiq-2f-140 suction,扩散抓取与判别器 离线on-generator训练 2026仓库提供MCP桥接 不等同部署后自学习,https://arxiv.org/abs/2507.13097

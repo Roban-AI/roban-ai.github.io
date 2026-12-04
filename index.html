@@ -4,72 +4,58 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Roban AI — building frontier artificial intelligence." />
-    <meta name="theme-color" content="#0d0d10" />
+    <meta name="theme-color" content="#ffffff" />
     <title>Roban AI</title>
-    <link rel="icon" type="image/png" href="assets/logo-mark.png" />
-    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-    <link rel="stylesheet" href="styles.css?v=dark-4" />
+    <link rel="icon" type="image/png" href="./assets/logo-mark.png" />
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+    <script src="./assets/theme.js"></script><link rel="stylesheet" href="./styles.css?v=editorial-6" />
+    <link rel="stylesheet" href="./assets/ambient-scene.css?v=4" />
+    <script src="./assets/vendor/three-0.181.0.min.js" defer></script>
+    <script src="./assets/ambient-scene.js?v=5" defer></script>
   </head>
   <body>
-    <div class="ambient ambient-a" aria-hidden="true"></div>
-    <div class="ambient ambient-b" aria-hidden="true"></div>
-    <canvas id="starfield" aria-hidden="true"></canvas>
-
+    <!-- site:header:start -->
+    <a class="skip-link" href="#main-content"><span data-lang="en">Skip to content</span><span data-lang="zh">跳转至正文</span></a>
     <header class="site-header">
       <div class="shell header-inner">
-        <a class="brand" href="/" aria-label="Roban AI home">
-          <img class="brand-mark" src="assets/logo-mark.png" alt="" width="30" height="30" />
+        <a class="brand" href="./index.html" data-site-page aria-label="Roban AI home" data-aria-label-en="Roban AI home" data-aria-label-zh="若伴 AI 首页">
+          <img class="brand-mark" src="./assets/logo-mark.png" alt="" width="30" height="30" />
           <span class="brand-name">Roban&nbsp;<b>AI</b></span>
         </a>
 
-        <nav class="header-nav" aria-label="Primary">
-          <div class="menu" data-menu>
-            <button class="menu-trigger" type="button" aria-expanded="false" aria-controls="explore-menu">
-              <span><span data-lang="en">Explore</span><span data-lang="zh">探索</span></span>
-              <svg class="menu-caret" viewBox="0 0 10 6" width="9" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-            <div class="menu-panel" id="explore-menu" role="menu" hidden>
-              <a class="menu-item" role="menuitem" href="#work"><span data-lang="en">Open source</span><span data-lang="zh">开源</span></a>
-              <a class="menu-item" role="menuitem" href="#contact"><span data-lang="en">Contact</span><span data-lang="zh">联系</span></a>
-              <a class="menu-item menu-item-external" role="menuitem" href="https://huggingface.co/Roban-AI" target="_blank" rel="noopener">Hugging Face&nbsp;<span aria-hidden="true">&#8599;</span></a>
-              <a class="menu-item menu-item-external" role="menuitem" href="https://modelscope.cn/organization/Roban" target="_blank" rel="noopener">ModelScope&nbsp;<span aria-hidden="true">&#8599;</span></a>
-              <a class="menu-item menu-item-external" role="menuitem" href="https://github.com/Roban-AI" target="_blank" rel="noopener">GitHub&nbsp;<span aria-hidden="true">&#8599;</span></a>
-            </div>
-          </div>
+        <nav class="header-nav" aria-label="Primary" data-aria-label-en="Primary" data-aria-label-zh="主导航">
           <a class="btn btn-ghost btn-sm" href="https://github.com/Roban-AI" target="_blank" rel="noopener">
             GitHub
             <span aria-hidden="true">&#8599;</span>
           </a>
-          <button class="lang-toggle" type="button" id="lang-toggle" aria-label="Switch language / 切换语言">
+          <button class="lang-toggle" type="button" id="lang-toggle" aria-label="Switch to Chinese" aria-pressed="false">
             <span class="lg-opt lg-en" aria-hidden="true">EN</span>
             <span class="lg-opt lg-zh" aria-hidden="true">中</span>
             <span class="knob" aria-hidden="true"></span>
           </button>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <g class="theme-sun"><circle cx="12" cy="12" r="3.8"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></g>
+              <path class="theme-moon" d="M20.5 13A8.6 8.6 0 0 1 11 3.5 8.6 8.6 0 1 0 20.5 13Z"/>
+            </svg>
+          </button>
         </nav>
       </div>
     </header>
+    <!-- site:header:end -->
 
-    <main>
+    <main id="main-content">
       <section class="hero shell" aria-labelledby="hero-title">
+        <canvas class="ambient-scene" data-ambient-scene="hero" aria-hidden="true"></canvas>
         <div class="hero-copy">
-          <p class="status-pill reveal" style="--i:0"><span class="dot" aria-hidden="true"></span><span data-lang="en">Pre-launch</span><span data-lang="zh">筹备中</span></p>
           <h1 id="hero-title" class="reveal" style="--i:1"><span data-lang="en">Building frontier <em>intelligence.</em></span><span data-lang="zh">构建前沿<em>智能。</em></span></h1>
-          <div class="hero-actions reveal" style="--i:2">
-            <a class="btn btn-primary" href="https://github.com/Roban-AI" target="_blank" rel="noopener">
-              GitHub
-              <span aria-hidden="true">&#8599;</span>
-            </a>
-            <a class="btn btn-ghost" href="#work"><span data-lang="en">Open source</span><span data-lang="zh">开源</span> <span aria-hidden="true">&darr;</span></a>
-          </div>
         </div>
         <div class="hero-visual reveal" style="--i:2" aria-hidden="true">
-          <div class="orb-wrap">
-            <div class="orb"></div>
-            <div class="orb-ring"></div>
-          </div>
+          <div class="hero-aura" aria-hidden="true"></div>
           <div class="card-wrap">
-            <div class="hero-card">
-              <img src="assets/logo-lockup-red.png" alt="" width="726" height="284" />
+            <div class="hero-brand">
+              <img class="hero-logo hero-logo-light" src="./assets/logo-lockup.png" alt="" width="2151" height="610" />
+              <img class="hero-logo hero-logo-dark" src="./assets/logo-lockup-dark.png" alt="" width="2151" height="610" />
             </div>
           </div>
         </div>
@@ -77,25 +63,14 @@
 
       <section class="section shell" id="work" aria-labelledby="work-title">
         <header class="section-head" data-reveal>
-          <p class="micro-label"><span class="dot" aria-hidden="true"></span><span data-lang="en">Work</span><span data-lang="zh">工作</span></p>
-          <h2 id="work-title"><span data-lang="en">Open source</span><span data-lang="zh">开源</span></h2>
+          <h2 id="work-title"><span data-lang="en">Blog</span><span data-lang="zh">博客</span></h2>
         </header>
-        <ul class="work-list">
-          <li class="work-row" data-reveal>
-            <p class="work-name"><span data-lang="en">First public releases are in preparation.</span><span data-lang="zh">首批公开发布正在筹备中。</span></p>
-            <div class="work-links">
-              <a class="work-link" href="https://github.com/Roban-AI?tab=repositories" target="_blank" rel="noopener"><span data-lang="en">Repositories</span><span data-lang="zh">代码仓库</span> <span aria-hidden="true">&#8599;</span></a>
-              <a class="work-link" href="https://huggingface.co/Roban-AI" target="_blank" rel="noopener">Hugging Face <span aria-hidden="true">&#8599;</span></a>
-              <a class="work-link" href="https://modelscope.cn/organization/Roban" target="_blank" rel="noopener">ModelScope <span aria-hidden="true">&#8599;</span></a>
-            </div>
-          </li>
-        </ul>
+        <ul class="blog-grid"><li class="blog-card" data-reveal><div class="blog-card-media" aria-hidden="true"><img src="./assets/blog-loei-card.jpg" alt="" width="1376" height="768" decoding="async" /><span class="blog-card-scrim"></span></div><div class="blog-card-body"><div class="blog-card-meta"><!-- site:publication:levels-of-embodied-intelligence:start --><time class="publication-date" data-published="levels-of-embodied-intelligence" datetime="2026-12-04" aria-label="Published 4 December 2026" data-aria-label-en="Published 4 December 2026" data-aria-label-zh="发布于2026年12月4日"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12.5" rx="2"/><path d="M6.5 2.5v4m7-4v4M3 8.5h14m-10.5 4h3m-3 2.5h5"/></svg><span data-lang="en">4 Dec 2026</span><span data-lang="zh">2026年12月4日</span></time><!-- site:publication:levels-of-embodied-intelligence:end --><span class="blog-card-tag"><span class="dot" aria-hidden="true"></span><span>arXiv:2612.05701</span></span></div><div class="blog-card-copy"><h3 class="blog-card-title"><a class="project-title" href="./blog/levels-of-embodied-intelligence/index.html" data-site-page><span data-lang="en">Levels of Embodied Intelligence</span><span data-lang="zh">具身智能分级</span></a></h3><p class="blog-card-desc"><span data-lang="en">A vision, six-level framework, roadmap, and source-linked benchmark map toward self-evolving robots.</span><span data-lang="zh">迈向自进化机器人的六级框架、愿景路线图与来源可查的基准地图。</span></p><span class="blog-card-cta" aria-hidden="true"><span data-lang="en">Read article</span><span data-lang="zh">阅读全文</span> <span>&rarr;</span></span></div></div></li></ul>
       </section>
 
       <section class="section shell" id="contact" aria-labelledby="contact-title">
         <header class="section-head" data-reveal>
-          <p class="micro-label"><span class="dot" aria-hidden="true"></span><span data-lang="en">Contact</span><span data-lang="zh">联系</span></p>
-          <h2 id="contact-title"><span data-lang="en">Get in touch</span><span data-lang="zh">联系我们</span></h2>
+          <h2 id="contact-title"><span data-lang="en">Contact</span><span data-lang="zh">联系</span></h2>
         </header>
         <div class="contact-grid">
           <div class="contact-mail-block" data-reveal>
@@ -103,17 +78,18 @@
             <a class="contact-mail" href="mailto:huangshiyu@roban.ai">huangshiyu@roban.ai</a>
           </div>
           <figure class="contact-qr" data-reveal>
-            <img src="assets/wechat-qr.jpg" alt="WeChat official account QR code" width="430" height="430" data-alt-en="WeChat official account QR code" data-alt-zh="微信公众号二维码" />
+            <img src="./assets/wechat-qr.jpg" alt="WeChat official account QR code" width="430" height="430" data-alt-en="WeChat official account QR code" data-alt-zh="微信公众号二维码" />
             <figcaption><span data-lang="en">WeChat</span><span data-lang="zh">微信公众号</span></figcaption>
           </figure>
         </div>
       </section>
     </main>
 
+    <!-- site:footer:start -->
     <footer class="site-footer">
       <div class="shell footer-inner">
-        <a class="footer-brand" href="/">
-          <img src="assets/logo-mark.png" alt="" width="20" height="20" />
+        <a class="footer-brand" href="./index.html" data-site-page>
+          <img src="./assets/logo-mark.png" alt="" width="20" height="20" />
           <span>&copy; <span id="year">2026</span> Roban AI</span>
         </a>
         <div class="footer-links">
@@ -123,171 +99,8 @@
         </div>
       </div>
     </footer>
+    <!-- site:footer:end -->
 
-    <script>
-      // Language: paired [data-lang] spans in one document; EN default.
-      // No navigation — the toggle only swaps classes on <html>.
-      function applyLang(l) {
-        document.documentElement.classList.toggle("lang-zh", l === "zh");
-        document.documentElement.classList.toggle("lang-en", l !== "zh");
-        document.documentElement.setAttribute("lang", l === "zh" ? "zh-CN" : "en");
-        var imgs = document.querySelectorAll("[data-alt-en]");
-        for (var i = 0; i < imgs.length; i++) {
-          imgs[i].setAttribute("alt", l === "zh" ? imgs[i].getAttribute("data-alt-zh") : imgs[i].getAttribute("data-alt-en"));
-        }
-        try { localStorage.setItem("roban-lang", l); } catch (e) {}
-      }
-      (function () {
-        var saved = null;
-        try { saved = localStorage.getItem("roban-lang"); } catch (e) {}
-        applyLang(saved === "zh" ? "zh" : "en");
-        document.getElementById("lang-toggle").addEventListener("click", function () {
-          applyLang(document.documentElement.classList.contains("lang-zh") ? "en" : "zh");
-        });
-      })();
-
-      // Year
-      document.getElementById("year").textContent = new Date().getFullYear();
-
-      // Dropdown menu (accessible: click, Escape, outside close)
-      (function () {
-        var menu = document.querySelector("[data-menu]");
-        var trigger = menu.querySelector(".menu-trigger");
-        var panel = menu.querySelector(".menu-panel");
-
-        function open() {
-          panel.hidden = false;
-          trigger.setAttribute("aria-expanded", "true");
-          requestAnimationFrame(function () { panel.classList.add("open"); });
-        }
-        function close() {
-          panel.classList.remove("open");
-          trigger.setAttribute("aria-expanded", "false");
-          setTimeout(function () { panel.hidden = true; }, 140);
-        }
-
-        trigger.addEventListener("click", function (e) {
-          e.stopPropagation();
-          trigger.getAttribute("aria-expanded") === "true" ? close() : open();
-        });
-        panel.addEventListener("click", function (e) { e.stopPropagation(); });
-        document.addEventListener("click", function () {
-          if (trigger.getAttribute("aria-expanded") === "true") close();
-        });
-        document.addEventListener("keydown", function (e) {
-          if (e.key === "Escape" && trigger.getAttribute("aria-expanded") === "true") {
-            close();
-            trigger.focus();
-          }
-        });
-      })();
-
-      // Starfield: drifting, twinkling stars with occasional meteors
-      (function () {
-        var canvas = document.getElementById("starfield");
-        if (!canvas) return;
-        var ctx = canvas.getContext("2d");
-        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        var DPR = Math.min(window.devicePixelRatio || 1, 2);
-        var W = 0, H = 0, stars = [], meteors = [], nextMeteor = 1200;
-
-        function seed() {
-          stars = [];
-          var n = Math.min(170, Math.round(W * H / 13000));
-          for (var i = 0; i < n; i++) {
-            stars.push({
-              x: Math.random() * W, y: Math.random() * H,
-              r: 0.5 + Math.random() * 1.1,
-              p: Math.random() * Math.PI * 2,
-              s: 0.4 + Math.random() * 1.2,
-              red: Math.random() < 0.1
-            });
-          }
-        }
-        function resize() {
-          W = window.innerWidth; H = window.innerHeight;
-          canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
-          canvas.style.width = W + "px"; canvas.style.height = H + "px";
-          ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-          seed();
-        }
-        function drawStar(s, t) {
-          var tw = 0.55 + 0.45 * Math.sin(t / 1000 * s.s + s.p);
-          var a = (s.red ? 0.48 : 0.44) * tw;
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, 6.2832);
-          ctx.fillStyle = (s.red ? "rgba(255,96,96," : "rgba(255,255,255,") + a.toFixed(3) + ")";
-          ctx.fill();
-        }
-        function spawnMeteor(t) {
-          meteors.push({
-            x: W * (0.25 + Math.random() * 0.65), y: H * (0.02 + Math.random() * 0.25),
-            vx: -(5.5 + Math.random() * 3), vy: 2.2 + Math.random() * 1.2,
-            len: 90 + Math.random() * 70, born: t
-          });
-          nextMeteor = t + 4500 + Math.random() * 6000;
-        }
-        function frame(t) {
-          ctx.clearRect(0, 0, W, H);
-          for (var i = 0; i < stars.length; i++) {
-            var s = stars[i];
-            s.y -= 0.006 * s.s;
-            if (s.y < -2) { s.y = H + 2; s.x = Math.random() * W; }
-            drawStar(s, t);
-          }
-          if (t > nextMeteor) spawnMeteor(t);
-          for (var j = meteors.length - 1; j >= 0; j--) {
-            var m = meteors[j], age = (t - m.born) / 1100;
-            if (age >= 1) { meteors.splice(j, 1); continue; }
-            m.x += m.vx; m.y += m.vy;
-            var fade = Math.sin(Math.PI * age);
-            var mag = Math.hypot(m.vx, m.vy), nx = m.vx / mag, ny = m.vy / mag;
-            var tx = m.x - nx * m.len, ty = m.y - ny * m.len;
-            var grad = ctx.createLinearGradient(m.x, m.y, tx, ty);
-            grad.addColorStop(0, "rgba(255,255,255," + (0.55 * fade).toFixed(3) + ")");
-            grad.addColorStop(1, "rgba(255,255,255,0)");
-            ctx.strokeStyle = grad; ctx.lineWidth = 1.1;
-            ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(tx, ty); ctx.stroke();
-          }
-          if (!reduce) requestAnimationFrame(frame);
-        }
-        window.addEventListener("resize", resize);
-        resize();
-        if (reduce) { for (var k = 0; k < stars.length; k++) drawStar(stars[k], 0); }
-        else requestAnimationFrame(frame);
-      })();
-
-      // Hero parallax (desktop pointers only)
-      (function () {
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        if (!window.matchMedia("(pointer: fine)").matches) return;
-        var hero = document.querySelector(".hero");
-        if (!hero) return;
-        hero.addEventListener("mousemove", function (e) {
-          var r = hero.getBoundingClientRect();
-          hero.style.setProperty("--px", ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
-          hero.style.setProperty("--py", ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
-        });
-        hero.addEventListener("mouseleave", function () {
-          hero.style.setProperty("--px", "0");
-          hero.style.setProperty("--py", "0");
-        });
-      })();
-
-      // Scroll reveal
-      (function () {
-        var els = document.querySelectorAll("[data-reveal]");
-        if (!("IntersectionObserver" in window)) {
-          for (var i = 0; i < els.length; i++) els[i].classList.add("in-view");
-          return;
-        }
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (en) {
-            if (en.isIntersecting) { en.target.classList.add("in-view"); io.unobserve(en.target); }
-          });
-        }, { threshold: 0.15 });
-        els.forEach(function (el) { io.observe(el); });
-      })();
-    </script>
+    <script src="./assets/site.js" defer></script>
   </body>
 </html>

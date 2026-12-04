@@ -3,7 +3,7 @@
 This document defines the visual language of [roban-ai.github.io](https://roban-ai.github.io/).
 Every change to the site should follow — and update — these rules.
 
-The site is dark, quiet, and restrained: a pre-launch home page that feels
+The site is light by default, quiet, and restrained: a pre-launch home page that feels
 composed rather than empty. Red is a signal color, used sparingly.
 
 ## 1. Brand foundation
@@ -88,12 +88,10 @@ Decorative background, all optional and cheap:
 
 | Layer | Implementation | Notes |
 | --- | --- | --- |
-| Starfield | `<canvas id="starfield">`, fixed, z 0 | ~170 twinkling stars, slow upward drift, ~10% faint red; one meteor every 4.5–10.5 s. Static single frame under reduced motion. |
-| Ambient glows | `.ambient` divs, fixed | One faint red radial (top right), one neutral (bottom left); 18–24 s drift. |
+| Trajectories | `<canvas data-ambient-scene="hero|paper">` | Three fine Three.js curves with a few moving points; confined to existing hero space, no full-page starfield or meteors. |
 | Film grain | `body::after` SVG turbulence | Fixed, 4.5% opacity, `pointer-events: none`. |
-| Orb + ring | `.hero-visual` | Breathing red radial glow + 1 px ring, 8 s cycle. |
 | Float | `.hero-card` | ±6 px vertical float, 7 s. |
-| Parallax | hero `--px/--py` vars | Desktop pointers only; orb and card move in opposite directions (±18 px / ∓10 px). |
+| Parallax | hero `--px/--py` vars and Three.js scene | Desktop pointers only; small camera-depth response and card shift. |
 | Reveals | `.reveal` / `[data-reveal]` | Staggered rise on load; IntersectionObserver for below-fold content. |
 
 Rules:
@@ -101,6 +99,12 @@ Rules:
 - Every animation collapses under `prefers-reduced-motion: reduce`.
 - Effects never carry information; removing them must leave the page fully usable.
 - Keep it calm: long durations (7–24 s), low opacities. No pulsing text.
+- Three.js is pinned and vendored locally, loaded only on pages with a scene.
+  Cap rendering at 30 fps and DPR 1.5; pause when hidden or offscreen. Reduced
+  motion gets a static frame. Missing WebGL leaves all content usable.
+- `assets/ambient-scene.css` is shared by the homepage and LoEI header. It adds
+  no layout space, intercepts no input, and masks the paper decoration away
+  from its main reading area. Keep data charts deterministic and separate.
 
 ## 5. Components
 
@@ -128,10 +132,14 @@ Rules:
   menu shadow; hidden state uses `visibility` so items are not tabbable.
 - Items hover with `--red-wash`.
 
-### Rows
+### Cards & Rows
 
-- Work rows: `name / link` grid inside hairline top and bottom borders.
-  Link color goes `--red-bright` on hover.
+- Blog items render as visual cards (`.blog-grid` / `.blog-card`) using restrained
+  low-key background artwork in `assets/` paired with a left-weighted dark gradient
+  scrim (`rgba(10,10,14,.90)` -> `.28`) so title, description, and publication date
+  maintain full contrast across both light and dark themes. Keep artwork completely free
+  of embedded text or logos.
+- Row links use `.work-link`, turning `--red-bright` on hover.
 
 ## 6. Bilingual content (EN / 中文)
 
@@ -162,16 +170,21 @@ Both languages live in the same document; switching never navigates.
 - Text contrast: `--ink` on `--bg` ≈ 17:1; `--ink-dim` ≈ 10:1; `--muted` ≈ 5:1;
   white on `--red` ≥ 4.5:1. Never set `--red` text on dark — use `--red-bright`.
 - Focus: 2 px `--red-bright` outline, 3 px offset, on `:focus-visible` only.
-- Decorative layers (`ambient`, `#starfield`, `.hero-visual`) are `aria-hidden`.
+- Decorative layers (`.ambient-scene`, `.hero-visual`) are `aria-hidden`.
 - Touch targets ≥ 38 px.
 
 ## 9. File map
 
 ```
-index.html     markup + starfield, parallax, dropdown, reveal, language scripts
-styles.css     all styling (tokens in :root)
-assets/        logo-mark (transparent) / logo-lockup / logo-lockup-red / apple-touch-icon
-DESIGN.md      this document
+index.html                          home page; generated shared header/footer regions
+styles.css                          shared visual tokens, controls, layout, home styles
+assets/site.js                      shared language, dropdown, reveal, atmosphere behavior
+assets/components/header.html       canonical static header and no-JavaScript navigation
+assets/components/footer.html       canonical static footer
+scripts/build-site.py               synchronize marked regions; --check detects drift
+assets/                             brand artwork
+blog/levels-of-embodied-intelligence/ bilingual LoEI project page, animations, and benchmark explorer
+DESIGN.md                           this document
 ```
 
 ## 10. Do / Don't
@@ -182,3 +195,117 @@ on one signal per view (button, dot, or word); reuse the pill; keep copy minimal
 **Don't** — flood the page with red or bright colors; add new hues or hard
 gradients; use red text at `#E51717` on dark; stretch or recolor the logo;
 re-add a white box behind the mark; add taglines or filler sections.
+
+## 11. Shared shell and research pages
+
+Header and footer have one source of truth in `assets/components/`. Each checked-in
+page contains `<!-- site:header:start -->` / `<!-- site:header:end -->` and the
+equivalent `footer` markers. Run `python3 scripts/build-site.py` after editing
+components, then `python3 scripts/build-site.py --check` before committing.
+The script synchronizes marked regions and the head theme bootstrap; all generated HTML is committed, so
+serving the site never requires JavaScript, Python, a framework, or a build service.
+The header provides plain links in a `noscript` fallback, and page content is
+visible without JavaScript. Each page's main element uses `id="main-content"`.
+
+All pages load the shared `styles.css` and `assets/site.js` (`defer`) using
+depth-relative URLs, so navigation and brand assets work in HTTP and file previews. Page-specific
+CSS adds editorial composition and scopes its selectors under the page class;
+it does not redefine brand tokens, `.btn`, `.lang-toggle`, `.site-header`, or footer.
+Research pages use the same dark neutral palette, typography and pill controls.
+
+The language API uses existing paired `data-lang` content plus:
+
+- `data-alt-en` / `data-alt-zh` on media.
+- `data-aria-label-en` / `data-aria-label-zh` on labeled controls.
+- `data-title-en` / `data-title-zh` on `<title>` or titled elements.
+- `data-description-en` / `data-description-zh` on the description meta tag.
+- `document` event `roban:languagechange`, with `event.detail.language`.
+- `window.RobanSite.setLanguage("en" | "zh")` when a page needs an explicit switch.
+
+A language change updates the document language, accessible descriptions,
+metadata and switch state without navigation. Shared menu behavior supports
+Escape, outside click, arrow-key navigation, Home/End, and closing when focus
+leaves. Pending close/open callbacks are cancelled on rapid toggles. Reduced
+motion disables reveals; content is not dependent on an animation completing.
+
+Development and integration use `main` only; do not create a `dev` branch. Generating
+shared fragments is a local file operation, never a GitHub Pages deployment.
+
+## 12. Research articles
+
+Research project pages under `blog/` extend the shared design system with editorial
+layouts rather than a new theme. Use the same tokens, buttons, shared header/footer,
+and 1120px shell. Section spacing may expand to 64–108px for long-form reading. Body
+text remains neutral; red marks primary actions and selected active indicators.
+
+- Interactive charts and step diagrams must retain complete static fallbacks or accessible descriptions and collapse cleanly under `prefers-reduced-motion: reduce`.
+- Root-relative asset paths are forbidden in generated pages: direct `file://` preview must work. Shared templates use `{{root}}`; the generator resolves depth.
+- On HTTP(S), shared navigation normalizes marked `index.html` links to folder URLs.
+- Images, SVG text labels, alt text, document titles and explanatory copy switch together across EN / 中文.
+
+Project-specific links belong in the homepage Blog list body.
+The shared navigation is reserved for site-level destinations and organization links.
+
+## 13. Survey and benchmark pages
+
+`blog/levels-of-embodied-intelligence/` uses the same shared shell and brand tokens.
+Its filters use `.menu-trigger`, `.menu-panel`, and `.menu-item`; these are shared
+controls, not a second theme. Model types use neutral labeled pills. Dense data
+scrolls inside its own table container on narrow screens. All benchmark and model
+pages are generated with the same header, footer and language persistence.
+
+The survey hero is compact: full-width introduction, one row for counts and the primary action, and no publication-status filler. Mathematical or author annotations use semantic HTML superscripts (for example `†` or `‡`), never raw caret notation.
+
+The LoEI reading guide follows the current English paper. Its six-level table
+keeps definitions, distinctions and evidence together; long level names wrap
+inside their column. Technical routes and the illustrative workbench case use
+native disclosures, with full content available without JavaScript. Learning
+autonomy describes the whole deployed system; avoid absolute slogans such as
+“never forgets” or equating online adaptation with a particular level.
+
+Literature figures reuse the paper's frozen counts and `chart_tokens.json`
+palette in both themes. Animated playhead sweeps, surge-era expansions, and
+sequential flow pulses pause offscreen via `IntersectionObserver`, respond to
+interactive selection or pointer scrubbing, and keep labels readable on narrow
+screens while preserving static value tables and method notes. Benchmark entry
+dates and comparison settings remain separate from the paper's revision date.
+
+## 14. Light and dark themes
+
+White is the default, independent of OS preference. Shared semantic tokens in
+`styles.css` define both palettes; `html[data-theme="dark"]` opts into dark.
+Light uses white / #F5F5F7 surfaces, #202027 primary text, #656570 captions,
+and #C71212 accent text. The dark values in §1 remain the dark palette.
+Use `--neutral-rgb` for neutral overlays, never hard-code white hover fills.
+
+The rightmost theme control is a 32px circle with a 20px sun/moon SVG and a 40px hit area,
+visually distinct from the EN/中 pill. Rotation and scale crossfade take 320ms;
+reduced-motion disables the transition. A stable bilingual accessible label
+and aria-pressed identify dark mode; the tooltip names the next action.
+`assets/theme.js` runs before CSS, remembers `roban-theme`, synchronizes tabs,
+and updates browser chrome. Storage failure safely falls back to white.
+Every generated page receives this bootstrap through build-site.py.
+Optional Three.js trajectories use restrained neutral/red lines in both themes;
+the main page background stays clean.
+Animation reference: https://toggles.dev/ (original inline SVG implementation).
+
+## 15. Blog publication dates
+
+`assets/blog-posts.json` is the manually maintained source of original publication
+dates. Each top-level blog must have one `published` value, normally `YYYY-MM-DD`.
+Use `YYYY-MM` only when an older publication record has month-level precision;
+do not invent a day. Never derive publication dates from a paper revision, a build
+clock, Git history, file timestamps, or content edits. Change a value only when
+the original date itself needs an intentional correction.
+
+Homepage rows and article headers share `.publication-date`: a small calendar
+icon, muted 12px text, tabular numerals, and no badge border or extra caption.
+English uses `17 Nov 2026`; Chinese uses `2026年11月17日`. The semantic `time`
+element retains the ISO date and a localized accessible publication label.
+For a month-only record, use `October 2026` / `2026年10月`.
+
+Place `<!-- site:publication:SLUG:start -->` and the matching
+`<!-- site:publication:SLUG:end -->` in each homepage blog row and in its article
+header. `scripts/build-site.py` fills both from the same manifest; `--check`
+rejects missing articles, missing dates, invalid calendar values, and markup drift.
+Publication dates remain separate from scientific result dates and paper versions.

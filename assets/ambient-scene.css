@@ -1,0 +1,29 @@
+/* Optional Three.js atmosphere. It occupies existing hero space only. */
+.ambient-scene {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.hero { position: relative; isolation: isolate; }
+.hero > :not(.ambient-scene) { position: relative; z-index: 1; }
+.hero > .ambient-scene { opacity: 1; }
+.hero-visual > .card-wrap { position: relative; z-index: 1; }
+.survey-page .survey-hero { position: relative; isolation: isolate; }
+.survey-page .survey-hero > :not(.ambient-scene) { position: relative; z-index: 1; }
+.survey-page .survey-hero > .ambient-scene {
+  height: min(390px, 100%);
+  opacity: .45;
+  mask-image: linear-gradient(90deg, transparent 38%, #000 85%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 38%, #000 85%);
+}
+@media (max-width: 640px) {
+  .survey-page .survey-hero > .ambient-scene {
+    opacity: .25;
+    mask-image: linear-gradient(90deg, transparent 12%, #000);
+    -webkit-mask-image: linear-gradient(90deg, transparent 12%, #000);
+  }
+}

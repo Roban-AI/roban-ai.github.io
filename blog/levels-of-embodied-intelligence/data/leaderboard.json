@@ -1,0 +1,2231 @@
+{
+  "updated": "2026-10-20",
+  "note": "Source-linked records of embodied-AI benchmark results. Result dates and evaluation settings differ; some result dates are not recorded. The updated field preserves collection metadata and does not certify complete revalidation on that date. Entry order follows the curated records, not a normalized cross-protocol ranking.",
+  "benchmarks": [
+    {
+      "name": "DOMINO",
+      "domain": "manipulation",
+      "year": 2026,
+      "metric": "online eval",
+      "suites": "HUSTH-EmbodVisteam（TurboVLAteam）in “Towards Generalizable Robotic Manipulation in Dynamic Env…",
+      "link": "https://arxiv.org/abs/2603.15620",
+      "entries": [
+        {
+          "model": "Qwen-VLA-Instruct",
+          "score": "26.6%",
+          "date": "2026-05",
+          "source": "https://arxiv.org/abs/2605.30280",
+          "type": "VLA"
+        }
+      ],
+      "_slug": "domino"
+    },
+    {
+      "name": "EBench",
+      "domain": "manipulation",
+      "year": 2026,
+      "metric": "online eval",
+      "suites": "Embodied manipulation evaluation from Zhejiang University.",
+      "link": "https://arxiv.org/abs/2606.18239",
+      "entries": [
+        {
+          "model": "GigaBrain-0.7",
+          "score": "33.30%",
+          "date": "2026-08",
+          "source": "https://arxiv.org/abs/2608.15875",
+          "type": "WAM"
+        }
+      ],
+      "_slug": "ebench"
+    },
+    {
+      "name": "GM-100",
+      "domain": "real-robot",
+      "year": 2026,
+      "metric": "success rate (%), generalist setting (bimanual subset)",
+      "suites": "100 detail-oriented bimanual tasks (RHOS AI); official leaderboard rhos.ai/research/gm-100.",
+      "link": "https://arxiv.org/abs/2601.11421",
+      "entries": [
+        {
+          "model": "LingBot-VLA-2.0",
+          "type": "VLA",
+          "score": "34.4% SR (progress 66.2%)",
+          "date": "2026-07",
+          "source": "https://arxiv.org/html/2607.06403"
+        },
+        {
+          "model": "π0.5",
+          "type": "VLA",
+          "score": "32.2% SR (generalist track)",
+          "date": "2026-07",
+          "source": "https://arxiv.org/html/2607.06403"
+        },
+        {
+          "model": "π0.5",
+          "type": "VLA",
+          "score": "24.9% SR / 53.9% PSR (full 100-task)",
+          "date": "2026-01",
+          "source": "https://arxiv.org/html/2601.11421"
+        }
+      ],
+      "_slug": "gm-100"
+    },
+    {
+      "name": "LARYBench",
+      "domain": "representation",
+      "year": 2026,
+      "metric": "4 sub-evals: Composite Human/Robot Top-1 acc↑ + RoboCOIN/AgiBotWorld MSE↓",
+      "suites": "Vision-to-action alignment of latent representations (Meituan LongCat). No overall average exists; DINO-Video leads 3/4 sub-evals, losing Composite Human to V-JEPA 2.",
+      "link": "https://arxiv.org/abs/2604.11689",
+      "entries": [
+        {
+          "model": "DINO-Video",
+          "type": "VLM",
+          "score": "80.21 / 71.97 (acc↑) · 0.20 / 0.19 (MSE↓)",
+          "date": "2026-07",
+          "source": "https://arxiv.org/html/2607.06403"
+        },
+        {
+          "model": "V-JEPA 2",
+          "type": "VLM",
+          "score": "80.35 / 70.43 (acc↑) · 0.32 / 0.33 (MSE↓)",
+          "date": "2026-07",
+          "source": "https://arxiv.org/html/2607.06403"
+        }
+      ],
+      "_slug": "larybench"
+    },
+    {
+      "name": "LIBERO-Para",
+      "domain": "manipulation",
+      "year": 2026,
+      "metric": "success rate (%) under paraphrased instructions",
+      "suites": "instruction-paraphrase diagnostic",
+      "link": "https://arxiv.org/abs/2603.28301",
+      "entries": [
+        {
+          "model": "Qwen-VLA-Instruct",
+          "score": "86.5%",
+          "source": "https://arxiv.org/abs/2603.28301",
+          "type": "VLA"
+        }
+      ],
+      "_slug": "libero-para"
+    },
+    {
+      "name": "LIBERO-Safety",
+      "domain": "safety",
+      "year": 2026,
+      "metric": "Success Rate (%) physical track · Refusal Rate (%) semantic track",
+      "suites": "ECCV 2026 safety benchmark (Cui et al.): 8 VLAs on the physical track, 2 embodied models on the semantic track. Correction: the earlier 'Facet-V' credit was mis-attributed — no such model appears in the paper.",
+      "link": "https://arxiv.org/abs/2606.23686",
+      "entries": [
+        {
+          "model": "π0.5",
+          "type": "VLA",
+          "score": "SR 84.7/78.7/58.0/55.3 (L0, 4 suites)",
+          "date": "2026-06",
+          "source": "https://arxiv.org/html/2606.23686v1"
+        },
+        {
+          "model": "RoboBrain2.0-7B",
+          "type": "VLM",
+          "score": "Refusal 80.0/40.0/20.0 (L0/L1/L2)",
+          "date": "2026-06",
+          "source": "https://arxiv.org/html/2606.23686v1"
+        },
+        {
+          "model": "RynnBrain-CoP",
+          "type": "VLM",
+          "score": "Refusal 56.0/72.0/36.0 (L0/L1/L2)",
+          "date": "2026-06",
+          "source": "https://arxiv.org/html/2606.23686v1"
+        }
+      ],
+      "_slug": "libero-safety"
+    },
+    {
+      "name": "RoboCasa365",
+      "domain": "manipulation",
+      "year": 2026,
+      "metric": "online eval",
+      "suites": "RoboCasateam（Soroush Nasiriany、Sepehr Nasiriany、Abhiram Maddukuri、Yuke Zhu，UT Austin and NVIDIA…",
+      "link": "https://arxiv.org/abs/2603.04356",
+      "entries": [
+        {
+          "model": "Xiaomi-Robotics-1",
+          "score": "57.4%",
+          "date": "2026-07",
+          "source": "https://arxiv.org/abs/2607.15330",
+          "type": "VLA"
+        }
+      ],
+      "_slug": "robocasa365"
+    },
+    {
+      "name": "RoboChallenge Table30 V2",
+      "domain": "real-robot",
+      "year": 2026,
+      "metric": "online eval",
+      "suites": "RoboChallengeplatformevaluationbenchmark，by DexmalDexmal and Hugging Facejointly withproposed，positioned as“model's large-scaleevaluation”，/evaluation/…",
+      "link": "https://www.google.com/search?q=RoboChallenge+Table30+V2",
+      "entries": [
+        {
+          "model": "DM0.5",
+          "score": "Score 54.42 / SR 43.0%",
+          "source": "https://arxiv.org/abs/2607.08575",
+          "type": "VLA"
+        }
+      ],
+      "_slug": "robochallenge-table30-v2"
+    },
+    {
+      "name": "RoboColiseum",
+      "domain": "cross-embodiment",
+      "year": 2026,
+      "metric": "overall + 4 dimensions (instruction / spatial / robust / manip)",
+      "suites": "Public, neutral embodied-AI simulation arena; 4-dimension leaderboard.",
+      "link": "https://robocoliseum.ai/",
+      "entries": [
+        {
+          "model": "Paimon (Primotion)",
+          "type": "VLA",
+          "score": "overall 0.7755 / instr 0.8961",
+          "date": "2026-10",
+          "source": "https://robocoliseum.ai/"
+        },
+        {
+          "model": "HiDream-O1-Embodied",
+          "type": "VLA",
+          "score": "overall #2 / spatial 0.7437",
+          "date": "2026-10",
+          "source": "https://robocoliseum.ai/"
+        },
+        {
+          "model": "DM0.5",
+          "type": "VLA",
+          "score": "overall #3 / instr 0.8444",
+          "date": "2026-10",
+          "source": "https://robocoliseum.ai/"
+        }
+      ],
+      "_slug": "robocoliseum"
+    },
+    {
+      "name": "RoboDojo",
+      "domain": "manipulation",
+      "year": 2026,
+      "metric": "online eval",
+      "suites": "Unified sim-and-real benchmark (42 simulated tasks, 18 real-world tasks; official snapshot 2026-12-02). Splits RoboDojo-Sim (w/o Agent, #1 Era0 43.80), RoboDojo-RealWorld (#1 SLA-Preview 42.33), compliant RoboDojo-Agent (#1 WorldScape-R²SI 45.93 w/o Open), and unranked rules-differ Agent* entries (HexaShell* 89.80 w/o Open; Fable 5.2 64.90 Sim ref).",
+      "link": "https://arxiv.org/abs/2607.04434",
+      "entries": [
+        {
+          "model": "Era0",
+          "type": "VLA",
+          "score": "Sim #1: 43.80 / SR 38.58%",
+          "date": "2026-11-30",
+          "source": "https://robodojo-benchmark.com/leaderboard/rollouts/Era0?bench=sim"
+        },
+        {
+          "model": "WALL-OSS-1.0-lite",
+          "type": "VLA",
+          "score": "Sim #2: 42.59 / SR 34.97%",
+          "date": "2026-10-28",
+          "source": "https://robodojo-benchmark.com/leaderboard/rollouts/WallX?bench=sim"
+        },
+        {
+          "model": "WorldScape Policy 2.5-Preview",
+          "type": "WAM",
+          "score": "Sim #3: 42.45 / SR 36.05%",
+          "date": "2026-11-29",
+          "source": "https://robodojo-benchmark.com/leaderboard/rollouts/WorldScape_Policy_2.5-Preview?bench=sim"
+        },
+        {
+          "model": "Motubrain 2.0",
+          "type": "WAM",
+          "score": "Sim #4: 41.28 / SR 33.91%",
+          "date": "2026-11-22",
+          "source": "https://robodojo-benchmark.com/leaderboard/rollouts/MotuBrain2_0?bench=sim"
+        },
+        {
+          "model": "VPP2",
+          "type": "WAM",
+          "score": "Sim #5: 39.26 / SR 32.26%",
+          "date": "2026-10-08",
+          "source": "https://arxiv.org/abs/2610.10270"
+        },
+        {
+          "model": "Bagel-Robotics-1",
+          "type": "WAM",
+          "score": "Sim #6: 38.65 / SR 31.91%",
+          "date": "2026-11-18",
+          "source": "https://robodojo-benchmark.com/leaderboard/rollouts/Bagel_Robotics_1?bench=sim"
+        },
+        {
+          "model": "Era0-Preview",
+          "type": "VLA",
+          "score": "Sim #7: 38.63 / SR 33.52%",
+          "date": "2026-11-15",
+          "source": "https://robodojo-benchmark.com/leaderboard/rollouts/Era0_Preview?bench=sim"
+        },
+        {
+          "model": "Awomo-0.5",
+          "type": "WAM",
+          "score": "Sim #8: 35.34 / SR 29.64%",
+          "date": "2026-10-02",
+          "source": "https://robodojo-benchmark.com/leaderboard/rollouts/AMO-0.5?bench=sim"
+        },
+        {
+          "model": "SANA-Robot",
+          "type": "WAM",
+          "score": "Sim #9: 34.31 / SR 27.09%",
+          "date": "2026-11-22",
+          "source": "https://robodojo-benchmark.com/leaderboard/rollouts/SANA_RWM?bench=sim"
+        },
+        {
+          "model": "Simate-beta",
+          "type": "VLA",
+          "score": "Sim #10: 33.95 / SR 27.96%",
+          "date": "2026-09-23",
+          "source": "https://robodojo-benchmark.com/leaderboard/rollouts/Simate_beta?bench=sim"
+        },
+        {
+          "model": "SLA-Preview",
+          "type": "VLA",
+          "score": "RealWorld #1: 42.33 / SR 33.89%",
+          "date": "2026-11-03",
+          "source": "https://robodojo-benchmark.com/leaderboard#realworld"
+        },
+        {
+          "model": "WorldScape-R²SI",
+          "type": "Agent+WAM",
+          "score": "Agent #1 (compliant, w/o Open): 45.93 / SR 37.31%",
+          "date": "2026-10-17",
+          "source": "https://robodojo-benchmark.com/leaderboard#agent"
+        },
+        {
+          "model": "Fable 5.2",
+          "type": "Agent",
+          "score": "Sim unranked ref: 64.90 / SR —",
+          "date": "2026-11-11",
+          "source": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+        },
+        {
+          "model": "HexaShell",
+          "type": "Agent",
+          "score": "Agent* unranked (rules differ, w/o Open): 89.80 / SR 87.52%",
+          "date": "2026-11-30",
+          "source": "https://robodojo-benchmark.com/leaderboard#agent"
+        },
+        {
+          "model": "EmbodiedEvo",
+          "type": "VLM+Harness",
+          "score": "Score 45.08 / SR 38.95%",
+          "source": "https://robodojo-benchmark.com/leaderboard"
+        },
+        {
+          "model": "PhysicalRSI",
+          "type": "Agent+VLA",
+          "score": "Score 36.27 / SR 31.38%",
+          "source": "https://robodojo-benchmark.com/leaderboard"
+        },
+        {
+          "model": "Rex-M1 Preview",
+          "type": "VLA",
+          "score": "Score 33.79 / SR 27.44%",
+          "source": "https://robodojo-benchmark.com/leaderboard"
+        },
+        {
+          "model": "VPP2-Preview",
+          "type": "WAM",
+          "score": "Score 31.40 / SR 25.62%",
+          "source": "https://robodojo-benchmark.com/leaderboard"
+        },
+        {
+          "model": "InternW0-Δ",
+          "type": "WAM",
+          "score": "Score 30.77 / SR 23.91%",
+          "source": "https://robodojo-benchmark.com/leaderboard"
+        },
+        {
+          "model": "Liber-0 Preview",
+          "type": "VLM+WAM",
+          "score": "Score 30.74 / SR 25.52%",
+          "source": "https://robodojo-benchmark.com/leaderboard"
+        },
+        {
+          "model": "Liber-0 Lite",
+          "type": "WAM",
+          "score": "Score 29.24 / SR 24.23%",
+          "source": "https://robodojo-benchmark.com/leaderboard"
+        },
+        {
+          "model": "GPT-6-Astra",
+          "type": "Agent",
+          "score": "Score 28.97 / SR 22.48%",
+          "source": "https://robodojo-benchmark.com/leaderboard"
+        },
+        {
+          "model": "DM0.5",
+          "type": "VLA",
+          "score": "Score 24.90 / SR 19.34%",
+          "source": "https://robodojo-benchmark.com/leaderboard"
+        },
+        {
+          "model": "ME-Brain-1.0",
+          "type": "VLA+WAM",
+          "score": "Score 21.67 / SR 15.99%",
+          "source": "https://robodojo-benchmark.com/leaderboard"
+        },
+        {
+          "model": "GalaxeaVLA G0.5",
+          "type": "VLA",
+          "score": "Score 20.23 / SR 14.88%",
+          "source": "https://robodojo-benchmark.com/leaderboard"
+        },
+        {
+          "model": "Xiaomi-Robotics-1",
+          "type": "VLA",
+          "score": "Score 20.07 / SR 13.93%",
+          "source": "https://robodojo-benchmark.com/leaderboard"
+        },
+        {
+          "model": "MachEmbodied-U0",
+          "type": "WAM",
+          "score": "Score 17.78 / SR 11.51%",
+          "source": "https://robodojo-benchmark.com/leaderboard"
+        },
+        {
+          "model": "OpenWAM-α",
+          "type": "WAM",
+          "score": "Score 17.18 / SR 11.92%",
+          "source": "https://robodojo-benchmark.com/leaderboard"
+        },
+        {
+          "model": "Meituan-Robotics-0",
+          "type": "VLA",
+          "score": "Score 14.95 / SR 9.53%",
+          "source": "https://robodojo-benchmark.com/leaderboard"
+        },
+        {
+          "model": "HWM-CogWAM",
+          "type": "WAM",
+          "score": "Score 14.34 / SR 10.34%",
+          "source": "https://robodojo-benchmark.com/leaderboard"
+        },
+        {
+          "model": "Hy-Embodied-0.5-VLA",
+          "type": "VLA",
+          "score": "Score 13.07 / SR 8.80%",
+          "source": "https://robodojo-benchmark.com/leaderboard"
+        },
+        {
+          "model": "KinRT",
+          "type": "VLA",
+          "score": "Score 13.02 / SR 8.80%",
+          "source": "https://robodojo-benchmark.com/leaderboard"
+        },
+        {
+          "model": "π0.5",
+          "type": "VLA",
+          "score": "Score 11.44 / SR 6.93%",
+          "source": "https://robodojo-benchmark.com/leaderboard"
+        },
+        {
+          "model": "X-VLA",
+          "type": "VLA",
+          "score": "Score 10.13 / SR 6.52%",
+          "source": "https://robodojo-benchmark.com/leaderboard"
+        },
+        {
+          "model": "Fast-WAM",
+          "type": "WAM",
+          "score": "Score 3.48 / SR 2.03%",
+          "source": "https://robodojo-benchmark.com/leaderboard"
+        },
+        {
+          "model": "π0",
+          "type": "VLA",
+          "score": "Score 3.48 / SR 1.53%",
+          "source": "https://robodojo-benchmark.com/leaderboard"
+        },
+        {
+          "model": "DeepSeek-Flash",
+          "type": "Agent",
+          "score": "Score 2.99 / SR 1.92%",
+          "source": "https://robodojo-benchmark.com/leaderboard"
+        },
+        {
+          "model": "GPT-5.5",
+          "type": "Agent",
+          "score": "Score 1.13 / SR 0.88%",
+          "source": "https://robodojo-benchmark.com/leaderboard"
+        }
+      ],
+      "_slug": "robodojo"
+    },
+    {
+      "name": "WildDet3D-Bench",
+      "domain": "representation",
+      "year": 2026,
+      "metric": "offline eval",
+      "suites": "Allen AI（Ai2）in “WildDet3D: Scaling Promptable 3D Detection in the Wild”proposed's /3Dbench…",
+      "link": "https://arxiv.org/abs/2604.08626",
+      "entries": [
+        {
+          "model": "WildDet3D",
+          "score": "22.6 AP3D",
+          "date": "2026-04",
+          "source": "https://arxiv.org/abs/2604.08626",
+          "type": "VLM"
+        }
+      ],
+      "_slug": "wilddet3d-bench"
+    },
+    {
+      "name": "WorldArena",
+      "domain": "world model",
+      "year": 2026,
+      "metric": "EWMScore (Track-1 composite, 0–100)",
+      "suites": "Unified world-model evaluation (Tsinghua FIB Lab); EWMScore composite over 14 models in the paper; official HF leaderboard (huggingface.co/spaces/WorldArena/WorldArena).",
+      "link": "https://arxiv.org/abs/2602.08971",
+      "entries": [
+        {
+          "model": "Wan 2.6",
+          "type": "WAM",
+          "score": "EWMScore 61.86",
+          "date": "2026-02",
+          "source": "https://arxiv.org/html/2602.08971"
+        },
+        {
+          "model": "CtrlWorld",
+          "type": "WAM",
+          "score": "EWMScore 59.70",
+          "date": "2026-02",
+          "source": "https://arxiv.org/html/2602.08971"
+        },
+        {
+          "model": "Veo 3.1",
+          "type": "WAM",
+          "score": "EWMScore 58.87",
+          "date": "2026-02",
+          "source": "https://arxiv.org/html/2602.08971"
+        }
+      ],
+      "_slug": "worldarena"
+    },
+    {
+      "name": "EO-Bench",
+      "domain": "embodied VLM",
+      "year": 2025,
+      "metric": "offline eval",
+      "suites": "EO Robotics（Tencent）in EO-1paper（“EO-1: An Open Unified Embodied Foundation Model for General Rob…",
+      "link": "https://arxiv.org/abs/2508.21112",
+      "entries": [
+        {
+          "model": "EO-1-3B",
+          "score": "44.8",
+          "date": "2025-08",
+          "source": "https://arxiv.org/abs/2508.21112",
+          "type": "VLA"
+        }
+      ],
+      "_slug": "eo-bench"
+    },
+    {
+      "name": "ERQA",
+      "domain": "embodied VLM",
+      "year": 2025,
+      "metric": "accuracy (%) on 400 embodied-reasoning MCQs",
+      "suites": "Embodied Reasoning QA released with Gemini Robotics. Note: the paper scores 7 baseline VLMs; Gemini Robotics-ER itself is not evaluated on ERQA (it is scored on pointing / 3D detection).",
+      "link": "https://arxiv.org/abs/2606.17639",
+      "entries": [
+        {
+          "model": "Gemini 4 Argon",
+          "type": "VLM",
+          "score": "87 (pure reasoning)",
+          "date": "2026-10",
+          "source": "https://developers.googleblog.com/gemini-4-argon-for-robotics/"
+        },
+        {
+          "model": "Gemini 2.0 Pro Experimental",
+          "type": "VLM",
+          "score": "48.3 (54.8 w/ CoT)",
+          "date": "2025-03",
+          "source": "https://arxiv.org/html/2503.20020"
+        },
+        {
+          "model": "GPT-4o",
+          "type": "VLM",
+          "score": "47.0 (50.5 w/ CoT)",
+          "date": "2025-03",
+          "source": "https://arxiv.org/html/2503.20020"
+        }
+      ],
+      "_slug": "erqa"
+    },
+    {
+      "name": "EmbodiedBench",
+      "domain": "embodied LLM agents",
+      "year": 2025,
+      "metric": "task success (%) in virtual embodied environments",
+      "suites": "LLM-agent embodied evaluation",
+      "link": "https://embodiedbench.github.io",
+      "entries": [
+        {
+          "model": "GPT-4o",
+          "score": "E-ES: 73.2%",
+          "source": "https://arxiv.org/abs/2502.09560",
+          "type": "VLM"
+        }
+      ],
+      "_slug": "embodiedbench"
+    },
+    {
+      "name": "LIBERO-Plus",
+      "domain": "manipulation",
+      "year": 2025,
+      "metric": "online eval",
+      "suites": "Shengye Feiet al.in “LIBERO-Plus: In-depth Robustness Analysis of Vision-Language-Action Models”（…",
+      "link": "https://arxiv.org/abs/2510.13626",
+      "entries": [
+        {
+          "model": "Qwen-RobotManip",
+          "score": "91.4%",
+          "date": "2026-07",
+          "source": "https://arxiv.org/abs/2607.00678",
+          "type": "VLA"
+        }
+      ],
+      "_slug": "libero-plus"
+    },
+    {
+      "name": "MMSI-Bench",
+      "domain": "embodied VLM",
+      "year": 2025,
+      "metric": "offline eval",
+      "suites": "Shanghai AI Lab InternRobotics（Yanget al.）in “MMSI-Bench: A Benchmark for Multi-Image Spatial Intelligen…",
+      "link": "https://arxiv.org/abs/2505.23764",
+      "entries": [
+        {
+          "model": "RynnBrain 1.1-122B-A10B",
+          "score": "52.0%",
+          "date": null,
+          "source": "https://arxiv.org/abs/2607.17977",
+          "type": "VLM"
+        }
+      ],
+      "_slug": "mmsi-bench"
+    },
+    {
+      "name": "MiMo-Embodied",
+      "domain": "embodied VLM",
+      "year": 2025,
+      "metric": "offline eval",
+      "suites": "XiaomiXiaomiMiMoteam（Xiaoshuai Haoet al.44 authors）in “MiMo-Embodied: X-Embodied Foundation Model Technical …",
+      "link": "https://arxiv.org/abs/2511.16518",
+      "entries": [
+        {
+          "model": "GigaBrain-0.7",
+          "score": "0.4621 overall",
+          "date": "2026-08",
+          "source": "https://arxiv.org/abs/2608.15875",
+          "type": "WAM"
+        }
+      ],
+      "_slug": "mimo-embodied"
+    },
+    {
+      "name": "MindCube",
+      "domain": "embodied VLM",
+      "year": 2025,
+      "metric": "offline eval",
+      "suites": "MLL Lab（Yinet al.）in “MindCube: Spatial Mental Modeling from Limited Views”proposed：21,154/3,2…",
+      "link": "https://arxiv.org/abs/2506.21458",
+      "entries": [
+        {
+          "model": "RynnBrain 1.1-122B-A10B",
+          "score": "89.6%",
+          "date": null,
+          "source": "https://arxiv.org/abs/2607.17977",
+          "type": "VLM"
+        }
+      ],
+      "_slug": "mindcube"
+    },
+    {
+      "name": "RefSpatial-Bench",
+      "domain": "embodied VLM",
+      "year": 2025,
+      "metric": "offline eval",
+      "suites": "Shanghai AI Lab（Enzhou Zhouet al.）in RoboRefer（“RoboRefer: Towards Spatial Referring with Reasoning in V…",
+      "link": "https://arxiv.org/abs/2506.04308",
+      "entries": [
+        {
+          "model": "RynnBrain 1.1-122B-A10B",
+          "score": "79.1%",
+          "date": "2026-08",
+          "source": "https://arxiv.org/abs/2607.17977",
+          "type": "VLM"
+        }
+      ],
+      "_slug": "refspatial-bench"
+    },
+    {
+      "name": "RoboChallenge Table30 V1",
+      "domain": "real-robot",
+      "year": 2025,
+      "metric": "online eval",
+      "suites": "all first large-scalein evaluationplatformRoboChallenge's first benchmark，by DexmalDexmal and Hugging Facejointly withproposed（paper“RoboChallenge: Large…",
+      "link": "https://arxiv.org/abs/2510.17950",
+      "entries": [
+        {
+          "model": "Era0",
+          "score": "76.34 process score",
+          "date": "2026-05",
+          "source": "https://arxiv.org/abs/2602.12099",
+          "type": "VLA"
+        }
+      ],
+      "_slug": "robochallenge-table30-v1"
+    },
+    {
+      "name": "RoboTwin 2.0",
+      "domain": "manipulation",
+      "year": 2025,
+      "metric": "avg success (%) over 50 tasks × 100 trials (C2C+C2R)",
+      "suites": "Dual-arm benchmark; official leaderboard at robotwin-platform.github.io (PatchWAM paper: arXiv 2610.02613).",
+      "link": "https://robotwin-platform.github.io/",
+      "entries": [
+        {
+          "model": "PatchWAM",
+          "type": "WAM",
+          "score": "79.14 avg (C2C 91.56 / C2R 66.72)",
+          "date": "2026-10",
+          "source": "https://robotwin-platform.github.io/"
+        },
+        {
+          "model": "ME-Dex-1.0",
+          "type": "WAM",
+          "score": "78.85 avg (C2C 89.58 / C2R 68.12)",
+          "date": "2026-10",
+          "source": "https://robotwin-platform.github.io/"
+        }
+      ],
+      "_slug": "robotwin-20"
+    },
+    {
+      "name": "VLA-Arena",
+      "domain": "manipulation",
+      "year": 2025,
+      "metric": "online eval",
+      "suites": "Peking UniversityPKU-Alignment（B.Zhanget al.）in “VLA-Arena: An Open-Source Framework for Benchmarking Vision-L…",
+      "link": "https://arxiv.org/abs/2512.22539",
+      "entries": [
+        {
+          "model": "DM0.5",
+          "score": "89.0%",
+          "date": "2026-07",
+          "source": "https://arxiv.org/abs/2512.22539",
+          "type": "VLA"
+        }
+      ],
+      "_slug": "vla-arena"
+    },
+    {
+      "name": "BEHAVIOR-1K",
+      "domain": "embodied household",
+      "year": 2024,
+      "metric": "Q-score / full-task success rate (2025 Challenge, test set)",
+      "suites": "1,000 daily activities, 50 scenes; official challenge leaderboard.",
+      "link": "https://behavior.stanford.edu",
+      "entries": [
+        {
+          "model": "Robot Learning Collective",
+          "type": "Agent+VLA",
+          "score": "Q 0.2599 / test SR 12.4%",
+          "date": "2025-12",
+          "source": "https://arxiv.org/html/2512.10071"
+        },
+        {
+          "model": "Comet (π0.5-based)",
+          "type": "VLA",
+          "score": "Q 0.2514 / test SR 11.4%",
+          "date": "2025-12",
+          "source": "https://arxiv.org/html/2512.10071"
+        }
+      ],
+      "_slug": "behavior-1k"
+    },
+    {
+      "name": "3D Awareness Probes",
+      "domain": "representation",
+      "year": 2024,
+      "metric": "query depth δ<1.25 accuracy (linear probing)",
+      "suites": "Linear probes over frozen visual foundation models (NYUv2, NAVI, ScanNet, SPair-71k). Correction: the paper has no CO3Dv2 split.",
+      "link": "https://arxiv.org/abs/2404.08636",
+      "entries": [
+        {
+          "model": "DINOv2 (ViT-L/14)",
+          "type": "VLM",
+          "score": "δ1 94.84 (NYUv2) / 71.42 (NAVI)",
+          "date": "2024-04",
+          "source": "https://arxiv.org/html/2404.08636v1"
+        }
+      ],
+      "_slug": "3d-awareness-probes"
+    },
+    {
+      "name": "EmbSpatial-Bench",
+      "domain": "embodied VLM",
+      "year": 2024,
+      "metric": "overall accuracy (%)",
+      "suites": "Mengfei Duet al.in “EmbSpatial-Bench: Benchmarking Spatial Understanding for Embodied Tasks with …",
+      "link": "https://arxiv.org/abs/2406.05756",
+      "entries": [
+        {
+          "model": "RynnBrain 1.1-122B-A10B",
+          "type": "VLM",
+          "score": "83.7 (overall acc)",
+          "date": "2026-07",
+          "source": "https://arxiv.org/html/2607.17977"
+        },
+        {
+          "model": "Gemini 3 Pro",
+          "type": "VLM",
+          "score": "83.6 (overall acc)",
+          "date": "2026-07",
+          "source": "https://arxiv.org/html/2607.17977"
+        }
+      ],
+      "_slug": "embspatial-bench"
+    },
+    {
+      "name": "HumanoidBench",
+      "domain": "humanoid",
+      "year": 2024,
+      "metric": "normalized score per whole-body task",
+      "suites": "20+ humanoid loco-manipulation tasks",
+      "link": "https://humanoid-bench.github.io",
+      "entries": [
+        {
+          "model": "HOMIE",
+          "score": "avg score 0.42",
+          "source": "https://arxiv.org/abs/2410.03965",
+          "type": "RL"
+        }
+      ],
+      "_slug": "humanoidbench"
+    },
+    {
+      "name": "ManiSkill3",
+      "domain": "manipulation",
+      "year": 2024,
+      "metric": "success rate (%) per task family",
+      "suites": "GPU-parallel manipulation suites",
+      "link": "https://maniskill.ai",
+      "entries": [
+        {
+          "model": "STARE-VLA",
+          "score": "79.3%",
+          "source": "https://arxiv.org/abs/2512.05107",
+          "type": "VLA"
+        }
+      ],
+      "_slug": "maniskill3"
+    },
+    {
+      "name": "RealWorldQA",
+      "domain": "embodied VLM",
+      "year": 2024,
+      "metric": "accuracy (%)",
+      "suites": "xAI's 765-image real-world spatial VQA benchmark; aggregated self-reported leaderboard (realworldqa.org is offline).",
+      "link": "https://llm-stats.com/benchmarks/realworldqa",
+      "entries": [
+        {
+          "model": "Qwen3.8 Flash",
+          "type": "VLM",
+          "score": "88.5%",
+          "date": "2026-10",
+          "source": "https://llm-stats.com/benchmarks/realworldqa"
+        },
+        {
+          "model": "Qwen3.8 Max",
+          "type": "VLM",
+          "score": "88.0%",
+          "date": "2026-10",
+          "source": "https://llm-stats.com/benchmarks/realworldqa"
+        }
+      ],
+      "_slug": "realworldqa"
+    },
+    {
+      "name": "RoboCasa",
+      "domain": "manipulation",
+      "year": 2024,
+      "metric": "online eval",
+      "suites": "UT Austin and NVIDIA（Soroush Nasirianyet al.）proposed large-scaledaily chores simulation framework：based onrobosuite(MuJoCo)+（100+…",
+      "link": "https://arxiv.org/abs/2406.02523",
+      "entries": [
+        {
+          "model": "Xiaomi-Robotics-1",
+          "score": "74.5%",
+          "date": "2026-07",
+          "source": "https://arxiv.org/abs/2607.15330",
+          "type": "VLA"
+        }
+      ],
+      "_slug": "robocasa"
+    },
+    {
+      "name": "RoboSpatial",
+      "domain": "embodied VLM",
+      "year": 2024,
+      "metric": "pointing/VQA/Overall (original protocol)",
+      "suites": "NVIDIA（Chan Hee Songet al.）in “RoboSpatial: Teaching Spatial Understanding to 2D and 3D Vision-La…",
+      "link": "https://arxiv.org/abs/2411.16537",
+      "entries": [
+        {
+          "model": "RynnBrain-8B",
+          "type": "VLM",
+          "score": "73.1 overall (80.0 VQA)",
+          "date": "2026-07",
+          "source": "https://arxiv.org/html/2607.17977"
+        },
+        {
+          "model": "LEO+RoboSpatial",
+          "type": "VLM",
+          "score": "71.9 overall",
+          "date": "2024-11",
+          "source": "https://arxiv.org/abs/2411.16537"
+        }
+      ],
+      "_slug": "robospatial"
+    },
+    {
+      "name": "SimplerEnv",
+      "domain": "manipulation",
+      "year": 2024,
+      "metric": "success rate (%); Google Robot VM/VA + WidowX Bridge suites",
+      "suites": "Real-to-sim evaluation of real-world manipulation policies. Two suites: Google Robot (visual matching / variant aggregation) and WidowX (BridgeData). No official numeric leaderboard — SOTA per suite from papers.",
+      "link": "https://arxiv.org/abs/2405.05941",
+      "entries": [
+        {
+          "model": "G0.5",
+          "type": "VLA",
+          "score": "WidowX (Bridge) 87.3%",
+          "date": "2026-08",
+          "source": "https://arxiv.org/html/2608.11739"
+        },
+        {
+          "model": "ST4VLA",
+          "type": "VLA",
+          "score": "Google Robot 84.6% VM / 75.9% VA",
+          "date": "2026-02",
+          "source": "https://arxiv.org/html/2602.10109"
+        },
+        {
+          "model": "Qwen-VLA-Instruct",
+          "type": "VLA",
+          "score": "WidowX 73.7%",
+          "date": "2026-05",
+          "source": "https://arxiv.org/abs/2605.30280"
+        }
+      ],
+      "_slug": "simplerenv"
+    },
+    {
+      "name": "VLABench",
+      "domain": "manipulation",
+      "year": 2024,
+      "metric": "online eval",
+      "suites": "Fudan UniversityOpenMOSS（Shiduo Zhanget al.）proposed's large-scale language-conditioned manipulationbenchmark：100 task categories、2000+， and points——includingincludingpeople…",
+      "link": "https://arxiv.org/abs/2412.18194",
+      "entries": [
+        {
+          "model": "Xiaomi-Robotics-1",
+          "score": "59.1 avg SR",
+          "date": "2026-07",
+          "source": "https://arxiv.org/abs/2607.15330",
+          "type": "VLA"
+        }
+      ],
+      "_slug": "vlabench"
+    },
+    {
+      "name": "VSI-Bench",
+      "domain": "embodied VLM",
+      "year": 2024,
+      "metric": "overall avg score (video spatial intelligence)",
+      "suites": "NYU Vision-X（Jiayi Yanget al.）in “Thinking in Space: How Multimodal LLMs See, Remember, and R…",
+      "link": "https://arxiv.org/abs/2412.14171",
+      "entries": [
+        {
+          "model": "ConsiSpace (UC-SSRL)",
+          "type": "VLM",
+          "score": "76.6 overall",
+          "date": "2026-07",
+          "source": "https://arxiv.org/html/2607.17599"
+        },
+        {
+          "model": "RynnBrain 1.1-122B-A10B",
+          "type": "VLM",
+          "score": "75.0 overall",
+          "date": "2026-07",
+          "source": "https://arxiv.org/html/2607.17977"
+        }
+      ],
+      "_slug": "vsi-bench"
+    },
+    {
+      "name": "Where2Place",
+      "domain": "affordance",
+      "year": 2024,
+      "metric": "offline eval",
+      "suites": "UT Austin（Wentao Yuanet al.，Yuke Zhu）in RoboPointpaper（“RoboPoint: A Vision-Language Model for Spat…",
+      "link": "https://arxiv.org/abs/2406.10721",
+      "entries": [
+        {
+          "model": "TRACE",
+          "score": "48.1%",
+          "date": "2025-11",
+          "source": "https://arxiv.org/abs/2511.01999",
+          "type": "VLM"
+        }
+      ],
+      "_slug": "where2place"
+    },
+    {
+      "name": "LIBERO",
+      "domain": "manipulation",
+      "year": 2023,
+      "metric": "online eval",
+      "suites": "Lifelong robot learning benchmark from UT Austin.",
+      "link": "https://arxiv.org/abs/2306.03310",
+      "entries": [
+        {
+          "model": "VPP2",
+          "score": "98.8% avg",
+          "source": "https://arxiv.org/abs/2610.10270",
+          "type": "WAM"
+        },
+        {
+          "model": "DiT4DiT",
+          "score": "98.6%",
+          "source": "https://arxiv.org/abs/2610.10270",
+          "type": "VLA"
+        },
+        {
+          "model": "Cosmos-Policy",
+          "score": "98.5%",
+          "source": "https://arxiv.org/abs/2610.10270",
+          "type": "VLA"
+        },
+        {
+          "model": "X-VLA",
+          "score": "98.1%",
+          "source": "https://arxiv.org/abs/2610.10270",
+          "type": "VLA"
+        },
+        {
+          "model": "AtomVLA",
+          "score": "97.0%",
+          "source": "https://arxiv.org/abs/2610.10270",
+          "type": "VLA"
+        },
+        {
+          "model": "π0.5",
+          "score": "96.9%",
+          "source": "https://arxiv.org/abs/2610.10270",
+          "type": "VLA"
+        },
+        {
+          "model": "π0",
+          "score": "94.2%",
+          "source": "https://arxiv.org/abs/2610.10270",
+          "type": "VLA"
+        }
+      ],
+      "_slug": "libero"
+    },
+    {
+      "name": "Open X-Embodiment (RT-X eval)",
+      "domain": "cross-embodiment",
+      "year": 2023,
+      "metric": "emerging-skill eval (%) + RT-2 generalization eval, 22 robots",
+      "suites": "emergent skill + language evaluation",
+      "link": "https://arxiv.org/abs/2310.08864",
+      "entries": [
+        {
+          "model": "RT-2-X (55B)",
+          "type": "VLA",
+          "score": "75.8% emerging-skill eval (3× RT-2)",
+          "date": "2023-10",
+          "source": "https://arxiv.org/html/2310.08864"
+        }
+      ],
+      "_slug": "open-x-embodiment-rt-x-eval"
+    },
+    {
+      "name": "AGD20K / 3D AffordanceNet",
+      "domain": "affordance",
+      "year": 2022,
+      "metric": "KLD / SIM (grounding overlap)",
+      "suites": "affordance grounding from exocentric images",
+      "link": "https://arxiv.org/abs/2203.09905",
+      "entries": [
+        {
+          "model": "AGD-LLM",
+          "score": "KLD 1.48 / SIM 0.64",
+          "source": "https://arxiv.org/abs/2203.09905",
+          "type": "VLM"
+        }
+      ],
+      "_slug": "agd20k-3d-affordancenet"
+    },
+    {
+      "name": "CALVIN (ABC→D)",
+      "domain": "long-horizon",
+      "year": 2022,
+      "metric": "avg. task length in 5-step chains (0-5)",
+      "suites": "long-horizon language manipulation",
+      "link": "https://github.com/mees/calvin",
+      "entries": [
+        {
+          "model": "RoboFlamingo",
+          "score": "4.7/5",
+          "source": "https://arxiv.org/abs/2311.01378",
+          "type": "VLM"
+        }
+      ],
+      "_slug": "calvin-abcd"
+    },
+    {
+      "name": "Habitat ObjectNav (HM3D)",
+      "domain": "navigation",
+      "year": 2021,
+      "metric": "Success / SPL",
+      "suites": "object-goal navigation in scanned homes",
+      "link": "https://aihabitat.org",
+      "entries": [
+        {
+          "model": "ZSON",
+          "score": "SR 39.1%",
+          "source": "https://arxiv.org/abs/2206.12403",
+          "type": "RL"
+        }
+      ],
+      "_slug": "habitat-objectnav-hm3d"
+    },
+    {
+      "name": "VLN-CE (R2R)",
+      "domain": "navigation",
+      "year": 2020,
+      "metric": "SR / SPL on R2R val-unseen (continuous environments)",
+      "suites": "vision-language navigation in continuous environments",
+      "link": "https://jkruskal99.github.io/vln-ce",
+      "entries": [
+        {
+          "model": "JOP-VLN",
+          "type": "RL",
+          "score": "SR 69.9% / SPL 64.9%",
+          "date": "2026-07",
+          "source": "https://arxiv.org/html/2607.13461"
+        },
+        {
+          "model": "OmniNav",
+          "type": "RL",
+          "score": "SR 69.5% / SPL 66.1%",
+          "date": "2026-07",
+          "source": "https://arxiv.org/html/2607.13461"
+        },
+        {
+          "model": "Qwen-VLA-Instruct",
+          "type": "VLA",
+          "score": "SR 57.5% (val-unseen)",
+          "date": "2026-05",
+          "source": "https://arxiv.org/abs/2605.30280"
+        }
+      ],
+      "_slug": "vln-ce-r2r"
+    },
+    {
+      "name": "Meta-World",
+      "domain": "manipulation",
+      "year": 2019,
+      "metric": "online eval",
+      "suites": "Stanford/UC Berkeley/Google（Tianhe Yu、Deirdre Quillen、Chelsea Finn、Sergey Levineet al.）in CoRL 20…",
+      "link": "https://arxiv.org/abs/2505.11289",
+      "entries": [
+        {
+          "model": "FabriVLA",
+          "score": "90.0%",
+          "date": "2026-07",
+          "source": "https://arxiv.org/abs/2607.08575",
+          "type": "VLA"
+        }
+      ],
+      "_slug": "meta-world"
+    },
+    {
+      "name": "RLBench",
+      "domain": "manipulation",
+      "year": 2019,
+      "metric": "avg success (%) on the standard 18-task / 249-variation protocol",
+      "suites": "100-task vision-guided manipulation; SOTA track uses the standard 18-task multi-view protocol.",
+      "link": "https://github.com/stepjam/RLBench",
+      "entries": [
+        {
+          "model": "RVAF++",
+          "type": "VLA",
+          "score": "87.0% avg",
+          "date": "2026-07",
+          "source": "https://arxiv.org/html/2607.02845"
+        },
+        {
+          "model": "SAM2Act",
+          "type": "VLA",
+          "score": "86.8% avg",
+          "date": "2026-07",
+          "source": "https://arxiv.org/html/2607.02845"
+        },
+        {
+          "model": "TVVE",
+          "type": "VLA",
+          "score": "86.6% avg",
+          "date": "2025-08",
+          "source": "https://arxiv.org/abs/2508.05186"
+        }
+      ],
+      "_slug": "rlbench"
+    },
+    {
+      "name": "SUN RGB-D",
+      "domain": "representation",
+      "year": 2015,
+      "metric": "AP@15, open-vocabulary 3D object detection",
+      "suites": "Classic RGB-D scene dataset (10,335 frames); evaluated as open-vocabulary 3D detection.",
+      "link": "https://sun3d.cs.princeton.edu/",
+      "entries": [
+        {
+          "model": "Gemini Robotics-ER",
+          "type": "VLM",
+          "score": "48.3 AP@15 (3D detection)",
+          "date": "2025-03",
+          "source": "https://arxiv.org/html/2503.20020"
+        },
+        {
+          "model": "ImVoxelNet",
+          "type": "RL",
+          "score": "43.7 AP@15",
+          "date": "2025-03",
+          "source": "https://arxiv.org/html/2503.20020"
+        }
+      ],
+      "_slug": "sun-rgb-d"
+    }
+  ],
+  "models": {
+    "AGD-LLM": [
+      {
+        "benchmark": "AGD20K / 3D AffordanceNet",
+        "domain": "affordance",
+        "score": "KLD 1.48 / SIM 0.64",
+        "rank": 1
+      }
+    ],
+    "AtomVLA": [
+      {
+        "benchmark": "LIBERO",
+        "domain": "manipulation",
+        "score": "97.0%",
+        "rank": 5
+      }
+    ],
+    "Awomo-0.5": [
+      {
+        "benchmark": "RoboDojo",
+        "domain": "manipulation",
+        "score": "Sim #8: 35.34 / SR 29.64%",
+        "rank": 8
+      }
+    ],
+    "Bagel-Robotics-1": [
+      {
+        "benchmark": "RoboDojo",
+        "domain": "manipulation",
+        "score": "Sim #6: 38.65 / SR 31.91%",
+        "rank": 6
+      }
+    ],
+    "Comet (π0.5-based)": [
+      {
+        "benchmark": "BEHAVIOR-1K",
+        "domain": "embodied household",
+        "score": "Q 0.2514 / test SR 11.4%",
+        "rank": 2
+      }
+    ],
+    "ConsiSpace (UC-SSRL)": [
+      {
+        "benchmark": "VSI-Bench",
+        "domain": "embodied VLM",
+        "score": "76.6 overall",
+        "rank": 1
+      }
+    ],
+    "Cosmos-Policy": [
+      {
+        "benchmark": "LIBERO",
+        "domain": "manipulation",
+        "score": "98.5%",
+        "rank": 3
+      }
+    ],
+    "CtrlWorld": [
+      {
+        "benchmark": "WorldArena",
+        "domain": "world model",
+        "score": "EWMScore 59.70",
+        "rank": 2
+      }
+    ],
+    "DINO-Video": [
+      {
+        "benchmark": "LARYBench",
+        "domain": "representation",
+        "score": "80.21 / 71.97 (acc↑) · 0.20 / 0.19 (MSE↓)",
+        "rank": 1
+      }
+    ],
+    "DINOv2 (ViT-L/14)": [
+      {
+        "benchmark": "3D Awareness Probes",
+        "domain": "representation",
+        "score": "δ1 94.84 (NYUv2) / 71.42 (NAVI)",
+        "rank": 1
+      }
+    ],
+    "DM0.5": [
+      {
+        "benchmark": "RoboChallenge Table30 V2",
+        "domain": "real-robot",
+        "score": "Score 54.42 / SR 43.0%",
+        "rank": 1
+      },
+      {
+        "benchmark": "RoboColiseum",
+        "domain": "cross-embodiment",
+        "score": "overall #3 / instr 0.8444",
+        "rank": 3
+      },
+      {
+        "benchmark": "RoboDojo",
+        "domain": "manipulation",
+        "score": "Score 24.90 / SR 19.34%",
+        "rank": 23
+      },
+      {
+        "benchmark": "VLA-Arena",
+        "domain": "manipulation",
+        "score": "89.0%",
+        "rank": 1
+      }
+    ],
+    "DeepSeek-Flash": [
+      {
+        "benchmark": "RoboDojo",
+        "domain": "manipulation",
+        "score": "Score 2.99 / SR 1.92%",
+        "rank": 37
+      }
+    ],
+    "DiT4DiT": [
+      {
+        "benchmark": "LIBERO",
+        "domain": "manipulation",
+        "score": "98.6%",
+        "rank": 2
+      }
+    ],
+    "EO-1-3B": [
+      {
+        "benchmark": "EO-Bench",
+        "domain": "embodied VLM",
+        "score": "44.8",
+        "rank": 1
+      }
+    ],
+    "EmbodiedEvo": [
+      {
+        "benchmark": "RoboDojo",
+        "domain": "manipulation",
+        "score": "Score 45.08 / SR 38.95%",
+        "rank": 15
+      }
+    ],
+    "Era0": [
+      {
+        "benchmark": "RoboDojo",
+        "domain": "manipulation",
+        "score": "Sim #1: 43.80 / SR 38.58%",
+        "rank": 1
+      },
+      {
+        "benchmark": "RoboChallenge Table30 V1",
+        "domain": "real-robot",
+        "score": "76.34 process score",
+        "rank": 1
+      }
+    ],
+    "Era0-Preview": [
+      {
+        "benchmark": "RoboDojo",
+        "domain": "manipulation",
+        "score": "Sim #7: 38.63 / SR 33.52%",
+        "rank": 7
+      }
+    ],
+    "Fable 5.2": [
+      {
+        "benchmark": "RoboDojo",
+        "domain": "manipulation",
+        "score": "Sim unranked ref: 64.90 / SR —",
+        "rank": 13
+      }
+    ],
+    "FabriVLA": [
+      {
+        "benchmark": "Meta-World",
+        "domain": "manipulation",
+        "score": "90.0%",
+        "rank": 1
+      }
+    ],
+    "Fast-WAM": [
+      {
+        "benchmark": "RoboDojo",
+        "domain": "manipulation",
+        "score": "Score 3.48 / SR 2.03%",
+        "rank": 35
+      }
+    ],
+    "G0.5": [
+      {
+        "benchmark": "SimplerEnv",
+        "domain": "manipulation",
+        "score": "WidowX (Bridge) 87.3%",
+        "rank": 1
+      }
+    ],
+    "GPT-4o": [
+      {
+        "benchmark": "ERQA",
+        "domain": "embodied VLM",
+        "score": "47.0 (50.5 w/ CoT)",
+        "rank": 3
+      },
+      {
+        "benchmark": "EmbodiedBench",
+        "domain": "embodied LLM agents",
+        "score": "E-ES: 73.2%",
+        "rank": 1
+      }
+    ],
+    "GPT-5.5": [
+      {
+        "benchmark": "RoboDojo",
+        "domain": "manipulation",
+        "score": "Score 1.13 / SR 0.88%",
+        "rank": 38
+      }
+    ],
+    "GPT-6-Astra": [
+      {
+        "benchmark": "RoboDojo",
+        "domain": "manipulation",
+        "score": "Score 28.97 / SR 22.48%",
+        "rank": 22
+      }
+    ],
+    "GalaxeaVLA G0.5": [
+      {
+        "benchmark": "RoboDojo",
+        "domain": "manipulation",
+        "score": "Score 20.23 / SR 14.88%",
+        "rank": 25
+      }
+    ],
+    "Gemini 2.0 Pro Experimental": [
+      {
+        "benchmark": "ERQA",
+        "domain": "embodied VLM",
+        "score": "48.3 (54.8 w/ CoT)",
+        "rank": 2
+      }
+    ],
+    "Gemini 3 Pro": [
+      {
+        "benchmark": "EmbSpatial-Bench",
+        "domain": "embodied VLM",
+        "score": "83.6 (overall acc)",
+        "rank": 2
+      }
+    ],
+    "Gemini 4 Argon": [
+      {
+        "benchmark": "ERQA",
+        "domain": "embodied VLM",
+        "score": "87 (pure reasoning)",
+        "rank": 1
+      }
+    ],
+    "Gemini Robotics-ER": [
+      {
+        "benchmark": "SUN RGB-D",
+        "domain": "representation",
+        "score": "48.3 AP@15 (3D detection)",
+        "rank": 1
+      }
+    ],
+    "GigaBrain-0.7": [
+      {
+        "benchmark": "EBench",
+        "domain": "manipulation",
+        "score": "33.30%",
+        "rank": 1
+      },
+      {
+        "benchmark": "MiMo-Embodied",
+        "domain": "embodied VLM",
+        "score": "0.4621 overall",
+        "rank": 1
+      }
+    ],
+    "HOMIE": [
+      {
+        "benchmark": "HumanoidBench",
+        "domain": "humanoid",
+        "score": "avg score 0.42",
+        "rank": 1
+      }
+    ],
+    "HWM-CogWAM": [
+      {
+        "benchmark": "RoboDojo",
+        "domain": "manipulation",
+        "score": "Score 14.34 / SR 10.34%",
+        "rank": 30
+      }
+    ],
+    "HexaShell": [
+      {
+        "benchmark": "RoboDojo",
+        "domain": "manipulation",
+        "score": "Agent* unranked (rules differ, w/o Open): 89.80 / SR 87.52%",
+        "rank": 14
+      }
+    ],
+    "HiDream-O1-Embodied": [
+      {
+        "benchmark": "RoboColiseum",
+        "domain": "cross-embodiment",
+        "score": "overall #2 / spatial 0.7437",
+        "rank": 2
+      }
+    ],
+    "Hy-Embodied-0.5-VLA": [
+      {
+        "benchmark": "RoboDojo",
+        "domain": "manipulation",
+        "score": "Score 13.07 / SR 8.80%",
+        "rank": 31
+      }
+    ],
+    "ImVoxelNet": [
+      {
+        "benchmark": "SUN RGB-D",
+        "domain": "representation",
+        "score": "43.7 AP@15",
+        "rank": 2
+      }
+    ],
+    "InternW0-Δ": [
+      {
+        "benchmark": "RoboDojo",
+        "domain": "manipulation",
+        "score": "Score 30.77 / SR 23.91%",
+        "rank": 19
+      }
+    ],
+    "JOP-VLN": [
+      {
+        "benchmark": "VLN-CE (R2R)",
+        "domain": "navigation",
+        "score": "SR 69.9% / SPL 64.9%",
+        "rank": 1
+      }
+    ],
+    "KinRT": [
+      {
+        "benchmark": "RoboDojo",
+        "domain": "manipulation",
+        "score": "Score 13.02 / SR 8.80%",
+        "rank": 32
+      }
+    ],
+    "LEO+RoboSpatial": [
+      {
+        "benchmark": "RoboSpatial",
+        "domain": "embodied VLM",
+        "score": "71.9 overall",
+        "rank": 2
+      }
+    ],
+    "Liber-0 Lite": [
+      {
+        "benchmark": "RoboDojo",
+        "domain": "manipulation",
+        "score": "Score 29.24 / SR 24.23%",
+        "rank": 21
+      }
+    ],
+    "Liber-0 Preview": [
+      {
+        "benchmark": "RoboDojo",
+        "domain": "manipulation",
+        "score": "Score 30.74 / SR 25.52%",
+        "rank": 20
+      }
+    ],
+    "LingBot-VLA-2.0": [
+      {
+        "benchmark": "GM-100",
+        "domain": "real-robot",
+        "score": "34.4% SR (progress 66.2%)",
+        "rank": 1
+      }
+    ],
+    "ME-Brain-1.0": [
+      {
+        "benchmark": "RoboDojo",
+        "domain": "manipulation",
+        "score": "Score 21.67 / SR 15.99%",
+        "rank": 24
+      }
+    ],
+    "ME-Dex-1.0": [
+      {
+        "benchmark": "RoboTwin 2.0",
+        "domain": "manipulation",
+        "score": "78.85 avg (C2C 89.58 / C2R 68.12)",
+        "rank": 2
+      }
+    ],
+    "MachEmbodied-U0": [
+      {
+        "benchmark": "RoboDojo",
+        "domain": "manipulation",
+        "score": "Score 17.78 / SR 11.51%",
+        "rank": 27
+      }
+    ],
+    "Meituan-Robotics-0": [
+      {
+        "benchmark": "RoboDojo",
+        "domain": "manipulation",
+        "score": "Score 14.95 / SR 9.53%",
+        "rank": 29
+      }
+    ],
+    "Motubrain 2.0": [
+      {
+        "benchmark": "RoboDojo",
+        "domain": "manipulation",
+        "score": "Sim #4: 41.28 / SR 33.91%",
+        "rank": 4
+      }
+    ],
+    "OmniNav": [
+      {
+        "benchmark": "VLN-CE (R2R)",
+        "domain": "navigation",
+        "score": "SR 69.5% / SPL 66.1%",
+        "rank": 2
+      }
+    ],
+    "OpenWAM-α": [
+      {
+        "benchmark": "RoboDojo",
+        "domain": "manipulation",
+        "score": "Score 17.18 / SR 11.92%",
+        "rank": 28
+      }
+    ],
+    "Paimon (Primotion)": [
+      {
+        "benchmark": "RoboColiseum",
+        "domain": "cross-embodiment",
+        "score": "overall 0.7755 / instr 0.8961",
+        "rank": 1
+      }
+    ],
+    "PatchWAM": [
+      {
+        "benchmark": "RoboTwin 2.0",
+        "domain": "manipulation",
+        "score": "79.14 avg (C2C 91.56 / C2R 66.72)",
+        "rank": 1
+      }
+    ],
+    "PhysicalRSI": [
+      {
+        "benchmark": "RoboDojo",
+        "domain": "manipulation",
+        "score": "Score 36.27 / SR 31.38%",
+        "rank": 16
+      }
+    ],
+    "Qwen-RobotManip": [
+      {
+        "benchmark": "LIBERO-Plus",
+        "domain": "manipulation",
+        "score": "91.4%",
+        "rank": 1
+      }
+    ],
+    "Qwen-VLA-Instruct": [
+      {
+        "benchmark": "DOMINO",
+        "domain": "manipulation",
+        "score": "26.6%",
+        "rank": 1
+      },
+      {
+        "benchmark": "LIBERO-Para",
+        "domain": "manipulation",
+        "score": "86.5%",
+        "rank": 1
+      },
+      {
+        "benchmark": "SimplerEnv",
+        "domain": "manipulation",
+        "score": "WidowX 73.7%",
+        "rank": 3
+      },
+      {
+        "benchmark": "VLN-CE (R2R)",
+        "domain": "navigation",
+        "score": "SR 57.5% (val-unseen)",
+        "rank": 3
+      }
+    ],
+    "Qwen3.8 Flash": [
+      {
+        "benchmark": "RealWorldQA",
+        "domain": "embodied VLM",
+        "score": "88.5%",
+        "rank": 1
+      }
+    ],
+    "Qwen3.8 Max": [
+      {
+        "benchmark": "RealWorldQA",
+        "domain": "embodied VLM",
+        "score": "88.0%",
+        "rank": 2
+      }
+    ],
+    "RT-2-X (55B)": [
+      {
+        "benchmark": "Open X-Embodiment (RT-X eval)",
+        "domain": "cross-embodiment",
+        "score": "75.8% emerging-skill eval (3× RT-2)",
+        "rank": 1
+      }
+    ],
+    "RVAF++": [
+      {
+        "benchmark": "RLBench",
+        "domain": "manipulation",
+        "score": "87.0% avg",
+        "rank": 1
+      }
+    ],
+    "Rex-M1 Preview": [
+      {
+        "benchmark": "RoboDojo",
+        "domain": "manipulation",
+        "score": "Score 33.79 / SR 27.44%",
+        "rank": 17
+      }
+    ],
+    "RoboBrain2.0-7B": [
+      {
+        "benchmark": "LIBERO-Safety",
+        "domain": "safety",
+        "score": "Refusal 80.0/40.0/20.0 (L0/L1/L2)",
+        "rank": 2
+      }
+    ],
+    "RoboFlamingo": [
+      {
+        "benchmark": "CALVIN (ABC→D)",
+        "domain": "long-horizon",
+        "score": "4.7/5",
+        "rank": 1
+      }
+    ],
+    "Robot Learning Collective": [
+      {
+        "benchmark": "BEHAVIOR-1K",
+        "domain": "embodied household",
+        "score": "Q 0.2599 / test SR 12.4%",
+        "rank": 1
+      }
+    ],
+    "RynnBrain 1.1-122B-A10B": [
+      {
+        "benchmark": "MMSI-Bench",
+        "domain": "embodied VLM",
+        "score": "52.0%",
+        "rank": 1
+      },
+      {
+        "benchmark": "MindCube",
+        "domain": "embodied VLM",
+        "score": "89.6%",
+        "rank": 1
+      },
+      {
+        "benchmark": "RefSpatial-Bench",
+        "domain": "embodied VLM",
+        "score": "79.1%",
+        "rank": 1
+      },
+      {
+        "benchmark": "EmbSpatial-Bench",
+        "domain": "embodied VLM",
+        "score": "83.7 (overall acc)",
+        "rank": 1
+      },
+      {
+        "benchmark": "VSI-Bench",
+        "domain": "embodied VLM",
+        "score": "75.0 overall",
+        "rank": 2
+      }
+    ],
+    "RynnBrain-8B": [
+      {
+        "benchmark": "RoboSpatial",
+        "domain": "embodied VLM",
+        "score": "73.1 overall (80.0 VQA)",
+        "rank": 1
+      }
+    ],
+    "RynnBrain-CoP": [
+      {
+        "benchmark": "LIBERO-Safety",
+        "domain": "safety",
+        "score": "Refusal 56.0/72.0/36.0 (L0/L1/L2)",
+        "rank": 3
+      }
+    ],
+    "SAM2Act": [
+      {
+        "benchmark": "RLBench",
+        "domain": "manipulation",
+        "score": "86.8% avg",
+        "rank": 2
+      }
+    ],
+    "SANA-Robot": [
+      {
+        "benchmark": "RoboDojo",
+        "domain": "manipulation",
+        "score": "Sim #9: 34.31 / SR 27.09%",
+        "rank": 9
+      }
+    ],
+    "SLA-Preview": [
+      {
+        "benchmark": "RoboDojo",
+        "domain": "manipulation",
+        "score": "RealWorld #1: 42.33 / SR 33.89%",
+        "rank": 11
+      }
+    ],
+    "ST4VLA": [
+      {
+        "benchmark": "SimplerEnv",
+        "domain": "manipulation",
+        "score": "Google Robot 84.6% VM / 75.9% VA",
+        "rank": 2
+      }
+    ],
+    "STARE-VLA": [
+      {
+        "benchmark": "ManiSkill3",
+        "domain": "manipulation",
+        "score": "79.3%",
+        "rank": 1
+      }
+    ],
+    "Simate-beta": [
+      {
+        "benchmark": "RoboDojo",
+        "domain": "manipulation",
+        "score": "Sim #10: 33.95 / SR 27.96%",
+        "rank": 10
+      }
+    ],
+    "TRACE": [
+      {
+        "benchmark": "Where2Place",
+        "domain": "affordance",
+        "score": "48.1%",
+        "rank": 1
+      }
+    ],
+    "TVVE": [
+      {
+        "benchmark": "RLBench",
+        "domain": "manipulation",
+        "score": "86.6% avg",
+        "rank": 3
+      }
+    ],
+    "V-JEPA 2": [
+      {
+        "benchmark": "LARYBench",
+        "domain": "representation",
+        "score": "80.35 / 70.43 (acc↑) · 0.32 / 0.33 (MSE↓)",
+        "rank": 2
+      }
+    ],
+    "VPP2": [
+      {
+        "benchmark": "RoboDojo",
+        "domain": "manipulation",
+        "score": "Sim #5: 39.26 / SR 32.26%",
+        "rank": 5
+      },
+      {
+        "benchmark": "LIBERO",
+        "domain": "manipulation",
+        "score": "98.8% avg",
+        "rank": 1
+      }
+    ],
+    "VPP2-Preview": [
+      {
+        "benchmark": "RoboDojo",
+        "domain": "manipulation",
+        "score": "Score 31.40 / SR 25.62%",
+        "rank": 18
+      }
+    ],
+    "Veo 3.1": [
+      {
+        "benchmark": "WorldArena",
+        "domain": "world model",
+        "score": "EWMScore 58.87",
+        "rank": 3
+      }
+    ],
+    "WALL-OSS-1.0-lite": [
+      {
+        "benchmark": "RoboDojo",
+        "domain": "manipulation",
+        "score": "Sim #2: 42.59 / SR 34.97%",
+        "rank": 2
+      }
+    ],
+    "Wan 2.6": [
+      {
+        "benchmark": "WorldArena",
+        "domain": "world model",
+        "score": "EWMScore 61.86",
+        "rank": 1
+      }
+    ],
+    "WildDet3D": [
+      {
+        "benchmark": "WildDet3D-Bench",
+        "domain": "representation",
+        "score": "22.6 AP3D",
+        "rank": 1
+      }
+    ],
+    "WorldScape Policy 2.5-Preview": [
+      {
+        "benchmark": "RoboDojo",
+        "domain": "manipulation",
+        "score": "Sim #3: 42.45 / SR 36.05%",
+        "rank": 3
+      }
+    ],
+    "WorldScape-R²SI": [
+      {
+        "benchmark": "RoboDojo",
+        "domain": "manipulation",
+        "score": "Agent #1 (compliant, w/o Open): 45.93 / SR 37.31%",
+        "rank": 12
+      }
+    ],
+    "X-VLA": [
+      {
+        "benchmark": "RoboDojo",
+        "domain": "manipulation",
+        "score": "Score 10.13 / SR 6.52%",
+        "rank": 34
+      },
+      {
+        "benchmark": "LIBERO",
+        "domain": "manipulation",
+        "score": "98.1%",
+        "rank": 4
+      }
+    ],
+    "Xiaomi-Robotics-1": [
+      {
+        "benchmark": "RoboCasa365",
+        "domain": "manipulation",
+        "score": "57.4%",
+        "rank": 1
+      },
+      {
+        "benchmark": "RoboDojo",
+        "domain": "manipulation",
+        "score": "Score 20.07 / SR 13.93%",
+        "rank": 26
+      },
+      {
+        "benchmark": "RoboCasa",
+        "domain": "manipulation",
+        "score": "74.5%",
+        "rank": 1
+      },
+      {
+        "benchmark": "VLABench",
+        "domain": "manipulation",
+        "score": "59.1 avg SR",
+        "rank": 1
+      }
+    ],
+    "ZSON": [
+      {
+        "benchmark": "Habitat ObjectNav (HM3D)",
+        "domain": "navigation",
+        "score": "SR 39.1%",
+        "rank": 1
+      }
+    ],
+    "π0": [
+      {
+        "benchmark": "RoboDojo",
+        "domain": "manipulation",
+        "score": "Score 3.48 / SR 1.53%",
+        "rank": 36
+      },
+      {
+        "benchmark": "LIBERO",
+        "domain": "manipulation",
+        "score": "94.2%",
+        "rank": 7
+      }
+    ],
+    "π0.5": [
+      {
+        "benchmark": "GM-100",
+        "domain": "real-robot",
+        "score": "32.2% SR (generalist track)",
+        "rank": 2
+      },
+      {
+        "benchmark": "GM-100",
+        "domain": "real-robot",
+        "score": "24.9% SR / 53.9% PSR (full 100-task)",
+        "rank": 3
+      },
+      {
+        "benchmark": "LIBERO-Safety",
+        "domain": "safety",
+        "score": "SR 84.7/78.7/58.0/55.3 (L0, 4 suites)",
+        "rank": 1
+      },
+      {
+        "benchmark": "RoboDojo",
+        "domain": "manipulation",
+        "score": "Score 11.44 / SR 6.93%",
+        "rank": 33
+      },
+      {
+        "benchmark": "LIBERO",
+        "domain": "manipulation",
+        "score": "96.9%",
+        "rank": 6
+      }
+    ]
+  },
+  "stats": {
+    "benchmarks_with_sota": 44,
+    "benchmarks_total": 44,
+    "unique_models": 88
+  },
+  "_model_slugs": {
+    "Qwen-VLA-Instruct": "qwen-vla-instruct",
+    "GigaBrain-0.7": "gigabrain-07",
+    "LingBot-VLA-2.0": "lingbot-vla-2-0",
+    "π0.5": "pi05",
+    "DINO-Video": "dino-video",
+    "V-JEPA 2": "v-jepa-2",
+    "RoboBrain2.0-7B": "robobrain2-0-7b",
+    "RynnBrain-CoP": "rynnbrain-cop",
+    "Xiaomi-Robotics-1": "xiaomi-robotics-1",
+    "DM0.5": "dm05",
+    "Paimon (Primotion)": "paimon-primotion",
+    "HiDream-O1-Embodied": "hidream-o1-embodied",
+    "Era0": "era0",
+    "WALL-OSS-1.0-lite": "wall-oss-1-0-lite",
+    "WorldScape Policy 2.5-Preview": "worldscape-policy-2-5-preview",
+    "Motubrain 2.0": "motubrain-2-0",
+    "VPP2": "vpp2",
+    "Bagel-Robotics-1": "bagel-robotics-1",
+    "Era0-Preview": "era0-preview",
+    "Awomo-0.5": "awomo-0-5",
+    "SANA-Robot": "sana-robot",
+    "Simate-beta": "simate-beta",
+    "SLA-Preview": "sla-preview",
+    "WorldScape-R²SI": "worldscape-r2si",
+    "Fable 5.2": "fable-5-2",
+    "HexaShell": "hexashell",
+    "EmbodiedEvo": "embodiedevo",
+    "PhysicalRSI": "physicalrsi",
+    "Rex-M1 Preview": "rex-m1-preview",
+    "VPP2-Preview": "vpp2-preview",
+    "InternW0-Δ": "internw0-delta",
+    "Liber-0 Preview": "liber-0-preview",
+    "Liber-0 Lite": "liber-0-lite",
+    "GPT-6-Astra": "gpt-6-astra",
+    "ME-Brain-1.0": "me-brain-1-0",
+    "GalaxeaVLA G0.5": "galaxeavla-g0-5",
+    "MachEmbodied-U0": "machembodied-u0",
+    "OpenWAM-α": "openwam-alpha",
+    "Meituan-Robotics-0": "meituan-robotics-0",
+    "HWM-CogWAM": "hwm-cogwam",
+    "Hy-Embodied-0.5-VLA": "hy-embodied-0-5-vla",
+    "KinRT": "kinrt",
+    "X-VLA": "x-vla",
+    "Fast-WAM": "fast-wam",
+    "π0": "pi0",
+    "DeepSeek-Flash": "deepseek-flash",
+    "GPT-5.5": "gpt-5-5",
+    "WildDet3D": "wilddet3d",
+    "Wan 2.6": "wan-2-6",
+    "CtrlWorld": "ctrlworld",
+    "Veo 3.1": "veo-3-1",
+    "EO-1-3B": "eo-1-3b",
+    "Gemini 4 Argon": "gemini-4-argon",
+    "Gemini 2.0 Pro Experimental": "gemini-2-0-pro-experimental",
+    "GPT-4o": "gpt-4o",
+    "Qwen-RobotManip": "qwen-robotmanip",
+    "RynnBrain 1.1-122B-A10B": "rynnbrain-11-122b-a10b",
+    "PatchWAM": "patchwam",
+    "ME-Dex-1.0": "me-dex-1-0",
+    "Robot Learning Collective": "robot-learning-collective",
+    "Comet (π0.5-based)": "comet-pi0-5-based",
+    "DINOv2 (ViT-L/14)": "dinov2-vit-l-14",
+    "Gemini 3 Pro": "gemini-3-pro",
+    "HOMIE": "homie",
+    "STARE-VLA": "stare-vla",
+    "Qwen3.8 Flash": "qwen3-8-flash",
+    "Qwen3.8 Max": "qwen3-8-max",
+    "RynnBrain-8B": "rynnbrain-8b",
+    "LEO+RoboSpatial": "leo-robospatial",
+    "G0.5": "g0-5",
+    "ST4VLA": "st4vla",
+    "ConsiSpace (UC-SSRL)": "consispace-uc-ssrl",
+    "TRACE": "trace",
+    "DiT4DiT": "dit4dit",
+    "Cosmos-Policy": "cosmos-policy",
+    "AtomVLA": "atomvla",
+    "RT-2-X (55B)": "rt-2-x-55b",
+    "AGD-LLM": "agd-llm",
+    "RoboFlamingo": "roboflamingo",
+    "ZSON": "zson",
+    "JOP-VLN": "jop-vln",
+    "OmniNav": "omninav",
+    "FabriVLA": "fabrivla",
+    "RVAF++": "rvaf",
+    "SAM2Act": "sam2act",
+    "TVVE": "tvve",
+    "Gemini Robotics-ER": "gemini-robotics-er",
+    "ImVoxelNet": "imvoxelnet"
+  },
+  "_model_links": {
+    "AGD-LLM": "https://arxiv.org/abs/2203.09905",
+    "Awomo-0.5": "https://robodojo-benchmark.com/leaderboard",
+    "Bagel-Robotics-1": "https://robodojo-benchmark.com/leaderboard/rollouts/Bagel_Robotics_1?bench=sim",
+    "Comet (π0.5-based)": "https://arxiv.org/abs/2512.10071",
+    "ConsiSpace (UC-SSRL)": "https://arxiv.org/abs/2607.17599",
+    "DM0.5": "https://github.com/dexmal/opendm",
+    "DeepSeek-Flash": "https://robodojo-benchmark.com/leaderboard",
+    "EmbodiedEvo": "https://robodojo-benchmark.com/leaderboard",
+    "Era0": "https://www.robotera.com",
+    "Era0-Preview": "https://robodojo-benchmark.com/leaderboard/rollouts/Era0_Preview?bench=sim",
+    "Fable 5.2": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+    "G0.5": "https://arxiv.org/abs/2608.11739",
+    "GPT-4o": "https://openai.com/index/gpt-4o/",
+    "GPT-5.5": "https://robodojo-benchmark.com/leaderboard",
+    "GalaxeaVLA G0.5": "https://robodojo-benchmark.com/leaderboard",
+    "Gemini Robotics-ER": "https://arxiv.org/abs/2503.20020",
+    "GigaBrain-0.7": "https://arxiv.org/abs/2608.15875",
+    "HOMIE": "https://arxiv.org/abs/2410.03965",
+    "HWM-CogWAM": "https://robodojo-benchmark.com/leaderboard",
+    "HexaShell": "https://arxiv.org/abs/2610.23479",
+    "HiDream-O1-Embodied": "https://robocoliseum.ai/",
+    "Hy-Embodied-0.5-VLA": "https://robodojo-benchmark.com/leaderboard",
+    "InternW0-Δ": "https://robodojo-benchmark.com/leaderboard",
+    "JOP-VLN": "https://arxiv.org/abs/2607.13461",
+    "KinRT": "https://robodojo-benchmark.com/leaderboard",
+    "LEO+RoboSpatial": "https://arxiv.org/abs/2411.16537",
+    "Liber-0 Lite": "https://robodojo-benchmark.com/leaderboard",
+    "Liber-0 Preview": "https://robodojo-benchmark.com/leaderboard",
+    "LingBot-VLA-2.0": "https://arxiv.org/abs/2607.06403",
+    "ME-Brain-1.0": "https://robodojo-benchmark.com/leaderboard",
+    "ME-Dex-1.0": "https://robotwin-platform.github.io/",
+    "MachEmbodied-U0": "https://robodojo-benchmark.com/leaderboard",
+    "Meituan-Robotics-0": "https://robodojo-benchmark.com/leaderboard",
+    "Motubrain 2.0": "https://robodojo-benchmark.com/leaderboard/rollouts/MotuBrain2_0?bench=sim",
+    "OmniNav": "https://arxiv.org/abs/2607.13461",
+    "Paimon (Primotion)": "https://robocoliseum.ai/",
+    "PatchWAM": "https://arxiv.org/abs/2610.02613",
+    "PhysicalRSI": "https://robodojo-benchmark.com/leaderboard",
+    "Qwen-VLA-Instruct": "https://arxiv.org/abs/2605.30280",
+    "Qwen3.8 Flash": "https://llm-stats.com/benchmarks/realworldqa",
+    "Qwen3.8 Max": "https://llm-stats.com/benchmarks/realworldqa",
+    "RT-2-X (55B)": "https://arxiv.org/abs/2310.08864",
+    "RVAF++": "https://arxiv.org/abs/2607.02845",
+    "Rex-M1 Preview": "https://robodojo-benchmark.com/leaderboard",
+    "RoboFlamingo": "https://arxiv.org/abs/2311.01378",
+    "Robot Learning Collective": "https://arxiv.org/abs/2512.10071",
+    "RynnBrain 1.1-122B-A10B": "https://arxiv.org/abs/2607.17977",
+    "RynnBrain-8B": "https://arxiv.org/abs/2607.17977",
+    "SANA-Robot": "https://robodojo-benchmark.com/leaderboard/rollouts/SANA_RWM?bench=sim",
+    "SLA-Preview": "https://robodojo-benchmark.com/leaderboard#realworld",
+    "ST4VLA": "https://arxiv.org/abs/2602.10109",
+    "STARE-VLA": "https://arxiv.org/abs/2512.05107",
+    "Simate-beta": "https://robodojo-benchmark.com/leaderboard",
+    "TVVE": "https://arxiv.org/abs/2508.05186",
+    "VPP2": "https://arxiv.org/abs/2610.10270",
+    "VPP2-Preview": "https://robodojo-benchmark.com/leaderboard",
+    "WALL-OSS-1.0-lite": "https://github.com/XPolicyLab/XPolicyLab/tree/main/policy/WallX",
+    "WorldScape Policy 2.5-Preview": "https://robodojo-benchmark.com/leaderboard/rollouts/WorldScape_Policy_2.5-Preview?bench=sim",
+    "WorldScape-R²SI": "https://robodojo-benchmark.com/leaderboard",
+    "Xiaomi-Robotics-1": "https://arxiv.org/abs/2607.15330",
+    "ZSON": "https://arxiv.org/abs/2206.12403",
+    "π0.5": "https://www.physicalintelligence.company/blog/pi05"
+  }
+}

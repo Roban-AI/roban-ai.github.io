@@ -1,0 +1,485 @@
+/* Editorial motion and interactive diagrams for the LoEI project page.
+   Honors prefers-reduced-motion, switches seamlessly with EN/ZH and Light/Dark,
+   and pauses all offscreen loops via IntersectionObserver. */
+(function () {
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+  function calm() { return Boolean(reduce && reduce.matches); }
+  function zh() { return document.documentElement.classList.contains("lang-zh"); }
+  function words(en, cn) { return zh() ? cn : en; }
+  function observeSeen(el, cb, threshold) {
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") { cb(true); return; }
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { cb(entry.isIntersecting); });
+    }, { threshold: threshold != null ? threshold : 0.18 }).observe(el);
+  }
+
+  /* 1. Top reading progress hairline & sticky .paper-nav scroll spy */
+  (function initNavigationAndProgress() {
+    var bar = document.querySelector(".read-progress > span");
+    var header = document.querySelector(".site-header");
+    var nav = document.querySelector(".paper-nav");
+    var links = nav ? Array.from(nav.querySelectorAll('a[href^="#"]')) : [];
+    var clickLockId = null;
+    var clickLockTimer = 0;
+
+    function getItems() {
+      var list = links.map(function (a) {
+        var id = a.getAttribute("href").slice(1);
+        var el = document.getElementById(id);
+        return el ? { id: id, link: a, el: el, top: el.getBoundingClientRect().top + window.scrollY } : null;
+      }).filter(Boolean);
+      list.sort(function (a, b) { return a.top - b.top; });
+      return list;
+    }
+
+    function setActiveLink(activeId) {
+      links.forEach(function (a) {
+        var isOn = a.getAttribute("href").slice(1) === activeId;
+        a.classList.toggle("is-active", isOn);
+        if (isOn) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      });
+    }
+
+    var ticking = false;
+    var scrollIdleTimer = 0;
+    function update() {
+      ticking = false;
+      var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      if (bar && !calm()) {
+        var progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+        bar.style.transform = "scaleX(" + progress.toFixed(4) + ")";
+      }
+      var items = getItems();
+      if (!items.length) return;
+      if (clickLockId) {
+        setActiveLink(clickLockId);
+        return;
+      }
+      var headerH = header ? header.offsetHeight : 64;
+      var navH = nav ? nav.offsetHeight : 48;
+      var probeY = window.scrollY + headerH + navH + 40;
+      var active = items[0];
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 6) {
+        active = items[items.length - 1];
+      } else {
+        for (var i = 0; i < items.length; i++) {
+          if (items[i].top <= probeY) active = items[i];
+        }
+      }
+      setActiveLink(active.id);
+    }
+
+    function releaseLock() {
+      if (!clickLockId) return;
+      clickLockId = null;
+      clearTimeout(clickLockTimer);
+      clearTimeout(scrollIdleTimer);
+      update();
+    }
+
+    links.forEach(function (a) {
+      a.addEventListener("click", function () {
+        var id = a.getAttribute("href").slice(1);
+        clickLockId = id;
+        setActiveLink(id);
+        clearTimeout(clickLockTimer);
+        clearTimeout(scrollIdleTimer);
+        clickLockTimer = setTimeout(releaseLock, 1500);
+        scrollIdleTimer = setTimeout(releaseLock, 260);
+      });
+    });
+
+    function schedule() {
+      if (clickLockId) {
+        clearTimeout(scrollIdleTimer);
+        scrollIdleTimer = setTimeout(releaseLock, 140);
+      }
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("scrollend", releaseLock, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    window.addEventListener("load", schedule);
+    update();
+  })();
+
+  /* 2. Hero metric count-up animation (non-destructive on static HTML) */
+  (function initHeroCounts() {
+    if (calm()) return;
+    var wrap = document.querySelector(".survey-hero .badges[data-count-badges]");
+    if (!wrap) return;
+    var items = [];
+    wrap.querySelectorAll(".badge [data-lang]").forEach(function (span) {
+      var text = span.textContent;
+      var parts = [];
+      var re = /(\b(?:85|17|44|24)\b)/g;
+      var last = 0, match;
+      while ((match = re.exec(text)) !== null) {
+        if (match.index > last) parts.push(document.createTextNode(text.slice(last, match.index)));
+        var numSpan = document.createElement("span");
+        var target = Number(match[1]);
+        numSpan.textContent = "0";
+        parts.push(numSpan);
+        items.push({ el: numSpan, target: target });
+        last = re.lastIndex;
+      }
+      if (parts.length) {
+        if (last < text.length) parts.push(document.createTextNode(text.slice(last)));
+        span.replaceChildren.apply(span, parts);
+      }
+    });
+    if (!items.length) return;
+    var t0 = 0, DUR = 920;
+    function tick(now) {
+      if (!t0) t0 = now;
+      var k = Math.min(1, (now - t0) / DUR);
+      var eased = 1 - Math.pow(1 - k, 3);
+      items.forEach(function (it) {
+        it.el.textContent = String(Math.round(it.target * eased));
+      });
+      if (k < 1) requestAnimationFrame(tick);
+      else items.forEach(function (it) { it.el.textContent = String(it.target); });
+    }
+    observeSeen(wrap, function (on) {
+      if (on && !t0) requestAnimationFrame(tick);
+    }, 0.2);
+  })();
+
+  /* 3. Interactive Six-Level Rail <-> Table Sync */
+  (function initLevelRail() {
+    var rail = document.querySelector(".level-rail");
+    var table = document.querySelector(".level-table");
+    if (!rail || !table) return;
+    var pills = Array.from(rail.querySelectorAll(".rail-pill[data-level]"));
+    var rows = Array.from(table.querySelectorAll("tbody tr[data-level]"));
+    var locked = null;
+
+    function highlight(levelId) {
+      pills.forEach(function (pill) {
+        var match = pill.dataset.level === levelId;
+        pill.classList.toggle("is-active", match);
+        pill.setAttribute("aria-pressed", String(locked === pill.dataset.level));
+      });
+      rows.forEach(function (row) {
+        row.classList.toggle("is-highlighted", Boolean(levelId && row.dataset.level === levelId));
+      });
+    }
+
+    pills.forEach(function (pill) {
+      var id = pill.dataset.level;
+      pill.addEventListener("mouseenter", function () { if (!locked) highlight(id); });
+      pill.addEventListener("mouseleave", function () { highlight(locked); });
+      pill.addEventListener("click", function () {
+        locked = locked === id ? null : id;
+        highlight(locked);
+        if (locked) {
+          var row = table.querySelector('tbody tr[data-level="' + locked + '"]');
+          if (row) row.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "nearest" });
+        }
+      });
+    });
+
+    rows.forEach(function (row) {
+      var id = row.dataset.level;
+      row.addEventListener("mouseenter", function () { if (!locked) highlight(id); });
+      row.addEventListener("mouseleave", function () { highlight(locked); });
+      row.addEventListener("click", function () {
+        locked = locked === id ? null : id;
+        highlight(locked);
+      });
+    });
+  })();
+
+  /* 4. Audit Evidence Proportion Bars */
+  (function initAuditBars() {
+    var wrap = document.querySelector("#framework .audit-bars");
+    if (!wrap) return;
+    var fills = Array.from(wrap.querySelectorAll(".audit-bar-fill[data-width]"));
+    if (!fills.length) return;
+    function animateBars() {
+      if (calm()) {
+        fills.forEach(function (f) { f.style.width = f.dataset.width; });
+        return;
+      }
+      fills.forEach(function (f) { f.style.transition = "none"; f.style.width = "0%"; });
+      void wrap.offsetWidth;
+      fills.forEach(function (f) { f.style.transition = ""; f.style.width = f.dataset.width; });
+    }
+    var seenOnce = false;
+    observeSeen(wrap, function (on) {
+      if (on && !seenOnce) { seenOnce = true; animateBars(); }
+    }, 0.15);
+  })();
+
+  /* 5. Sequential Flow & Signal Animator for inline .loei-fx SVGs */
+  (function initFlowDiagrams() {
+    document.querySelectorAll(".loei-fx[data-seq]").forEach(function (svg) {
+      var container = svg.closest(".fx-card") || svg.parentElement;
+      var seq = svg.dataset.seq.trim().split(/\s+/).map(function (tok) { return tok.split("+"); });
+      var byStep = {};
+      svg.querySelectorAll("[data-s]").forEach(function (el) {
+        el.dataset.s.trim().split(/\s+/).forEach(function (key) {
+          (byStep[key] = byStep[key] || []).push(el);
+        });
+      });
+
+      svg.querySelectorAll("path.fx-flow").forEach(function (p) {
+        try {
+          p.style.setProperty("--plen", String(Math.ceil(p.getTotalLength())));
+        } catch (_) {}
+      });
+
+      var playBtn = container ? container.querySelector(".fx-play-toggle") : null;
+      var stepBtns = container ? Array.from(container.querySelectorAll("[data-fx-step]")) : [];
+      var captionEl = container ? container.querySelector("[data-fx-caption]") : null;
+
+      var idx = 0, timer = 0, visible = false, userPaused = false, lit = [];
+
+      function updateStatusUI(stepIdx) {
+        var stepId = seq[stepIdx] ? seq[stepIdx][0] : "";
+        stepBtns.forEach(function (btn) {
+          var targets = btn.dataset.fxStep.split("+");
+          var active = targets.indexOf(stepId) !== -1;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-pressed", String(active));
+        });
+        if (captionEl && stepBtns.length) {
+          var matchBtn = stepBtns.find(function (b) { return b.dataset.fxStep.split("+").indexOf(stepId) !== -1; });
+          if (matchBtn && matchBtn.dataset.noteEn) {
+            captionEl.textContent = words(matchBtn.dataset.noteEn, matchBtn.dataset.noteZh || matchBtn.dataset.noteEn);
+          }
+        }
+      }
+
+      function lightStep(stepIdx) {
+        lit.forEach(function (el) { el.classList.remove("is-lit"); });
+        var ids = seq[stepIdx] || [];
+        lit = [];
+        ids.forEach(function (id) {
+          (byStep[id] || []).forEach(function (el) { if (lit.indexOf(el) === -1) lit.push(el); });
+        });
+        void svg.getBoundingClientRect();
+        lit.forEach(function (el) { el.classList.add("is-lit"); });
+        updateStatusUI(stepIdx);
+      }
+
+      function clearLit() {
+        lit.forEach(function (el) { el.classList.remove("is-lit"); });
+        lit = [];
+      }
+
+      function scheduleNext() {
+        clearTimeout(timer);
+        if (calm() || !visible || userPaused) return;
+        timer = setTimeout(function () {
+          idx = (idx + 1) % seq.length;
+          lightStep(idx);
+          scheduleNext();
+        }, 950);
+      }
+
+      function syncPlayButton() {
+        if (!playBtn) return;
+        playBtn.setAttribute("aria-pressed", String(!userPaused));
+        var en = playBtn.querySelector('[data-lang="en"]');
+        var zhEl = playBtn.querySelector('[data-lang="zh"]');
+        if (en) en.textContent = userPaused ? "Play loop" : "Pause loop";
+        if (zhEl) zhEl.textContent = userPaused ? "继续播放" : "暂停演示";
+      }
+
+      if (playBtn) {
+        if (calm()) playBtn.hidden = true;
+        playBtn.addEventListener("click", function () {
+          userPaused = !userPaused;
+          syncPlayButton();
+          if (userPaused) clearTimeout(timer);
+          else { lightStep(idx); scheduleNext(); }
+        });
+        syncPlayButton();
+      }
+
+      stepBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var firstId = btn.dataset.fxStep.split("+")[0];
+          var found = seq.findIndex(function (group) { return group.indexOf(firstId) !== -1; });
+          if (found >= 0) {
+            idx = found;
+            lightStep(idx);
+            if (!userPaused && visible && !calm()) scheduleNext();
+          }
+        });
+      });
+
+      if (calm()) {
+        svg.classList.add("is-static");
+        clearLit();
+        return;
+      }
+
+      observeSeen(svg, function (on) {
+        visible = on;
+        svg.classList.toggle("is-offscreen", !on);
+        clearTimeout(timer);
+        if (on && !userPaused) {
+          lightStep(idx);
+          scheduleNext();
+        }
+      }, 0.2);
+
+      document.addEventListener("roban:languagechange", function () { updateStatusUI(idx); });
+    });
+  })();
+
+  /* 6. 4-Module Learning Loop Diagram <-> Route Card Filter (#technical-map) */
+  (function initTechnicalMapFilter() {
+    var section = document.getElementById("technical-map");
+    if (!section) return;
+    var svg = document.getElementById("tech-loop-svg");
+    var filterBtns = Array.from(section.querySelectorAll(".route-filter button[data-filter-group]"));
+    var svgNodes = svg ? Array.from(svg.querySelectorAll("[data-filter-group]")) : [];
+    var cards = Array.from(section.querySelectorAll(".route-grid details.route[data-group]"));
+    var countEl = section.querySelector(".route-filter-count");
+    var current = "all";
+
+    function applyFilter(group, animate) {
+      current = group;
+      var shown = 0;
+      cards.forEach(function (card) {
+        var match = group === "all" || card.dataset.group === group;
+        card.hidden = !match;
+        if (match) {
+          shown++;
+          if (animate && !calm()) {
+            card.classList.remove("is-entering");
+            void card.offsetWidth;
+            card.style.setProperty("--fi", String(shown - 1));
+            card.classList.add("is-entering");
+          }
+        }
+      });
+      filterBtns.forEach(function (btn) {
+        btn.setAttribute("aria-pressed", String(btn.dataset.filterGroup === group));
+      });
+      svgNodes.forEach(function (node) {
+        var isMatch = group !== "all" && node.dataset.filterGroup === group;
+        node.classList.toggle("is-selected", isMatch);
+        node.classList.toggle("is-muted", group !== "all" && !isMatch);
+      });
+      if (countEl) {
+        countEl.textContent = words("Showing " + shown + " of " + cards.length + " routes", "当前显示 " + shown + " / " + cards.length + " 条路线");
+      }
+    }
+
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        applyFilter(btn.dataset.filterGroup, true);
+      });
+    });
+
+    svgNodes.forEach(function (node) {
+      function toggleNode() {
+        var target = node.dataset.filterGroup;
+        applyFilter(current === target ? "all" : target, true);
+      }
+      node.addEventListener("click", toggleNode);
+      node.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleNode(); }
+      });
+    });
+
+    document.addEventListener("roban:languagechange", function () { applyFilter(current, false); });
+    applyFilter("all", false);
+  })();
+
+  /* 7. Three-Loop Roadmap SVG <-> Workbench Case Steps Sync (#workbench) */
+  (function initRoadmapSync() {
+    var section = document.getElementById("workbench");
+    if (!section) return;
+    var svg = document.getElementById("roadmap-svg");
+    var steps = Array.from(section.querySelectorAll('.case-flow details[data-loop]'));
+    var loopNodes = svg ? Array.from(svg.querySelectorAll('[data-roadmap-loop]')) : [];
+    if (!svg || !steps.length) return;
+
+    function highlightLoop(loopId) {
+      loopNodes.forEach(function (node) {
+        node.classList.toggle("is-selected", Boolean(loopId && node.dataset.roadmapLoop === loopId));
+      });
+    }
+
+    steps.forEach(function (details) {
+      details.addEventListener("toggle", function () {
+        if (details.open) highlightLoop(details.dataset.loop);
+      });
+    });
+
+    var caseDetails = section.querySelector(".workbench-case-details");
+
+    loopNodes.forEach(function (node) {
+      function openMatch() {
+        var target = steps.find(function (d) { return d.dataset.loop === node.dataset.roadmapLoop; });
+        if (caseDetails && !caseDetails.open) caseDetails.open = true;
+        if (target) {
+          target.open = true;
+          highlightLoop(target.dataset.loop);
+          target.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "nearest" });
+        }
+      }
+      node.addEventListener("click", openMatch);
+      node.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openMatch(); }
+      });
+    });
+
+    var initial = steps.find(function (d) { return d.open; });
+    if (initial) highlightLoop(initial.dataset.loop);
+  })();
+
+  /* 8. One-click BibTeX Copier (#cite) */
+  (function initBibtexCopy() {
+    var btn = document.getElementById("copy-bibtex-btn");
+    var pre = document.getElementById("loei-bibtex");
+    if (!btn || !pre) return;
+    var timer = 0;
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return false; });
+      }
+      return Promise.resolve(false);
+    }
+
+    function fallbackCopy(text) {
+      var box = document.createElement("textarea");
+      box.value = text;
+      box.setAttribute("readonly", "");
+      box.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+      document.body.appendChild(box);
+      box.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (_) { ok = false; }
+      box.remove();
+      return ok;
+    }
+
+    btn.addEventListener("click", function () {
+      var raw = pre.textContent || "";
+      copyText(raw).then(function (ok) {
+        if (!ok) ok = fallbackCopy(raw);
+        clearTimeout(timer);
+        btn.classList.toggle("is-copied", ok);
+        var en = btn.querySelector('[data-lang="en"]');
+        var zhEl = btn.querySelector('[data-lang="zh"]');
+        if (en) en.textContent = ok ? "Copied BibTeX" : "Press Ctrl/Cmd+C";
+        if (zhEl) zhEl.textContent = ok ? "已复制 BibTeX" : "请按 Ctrl/Cmd+C";
+        timer = setTimeout(function () {
+          btn.classList.remove("is-copied");
+          if (en) en.textContent = "Copy BibTeX";
+          if (zhEl) zhEl.textContent = "复制 BibTeX";
+        }, 2000);
+      });
+    });
+  })();
+})();

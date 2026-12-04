@@ -1,0 +1,562 @@
+{
+  "sample_size": 16898,
+  "source_sha256": "f9b48993a67c63026fcdfd6222fe59145c5c74b458584a2679a9438d35ff80eb",
+  "nodes": [
+    {
+      "id": "foundation",
+      "label": "Foundation / LLM terms",
+      "label_cn": "基础 / 语言模型用语",
+      "count": 4528
+    },
+    {
+      "id": "vla",
+      "label": "VLA terms",
+      "label_cn": "视觉语言动作模型用语",
+      "count": 2941
+    },
+    {
+      "id": "imitation",
+      "label": "Imitation / demo terms",
+      "label_cn": "模仿 / 示教用语",
+      "count": 985
+    },
+    {
+      "id": "reinforcement",
+      "label": "Reinforcement learning terms",
+      "label_cn": "强化学习用语",
+      "count": 2940
+    },
+    {
+      "id": "world",
+      "label": "World model terms",
+      "label_cn": "世界模型用语",
+      "count": 1479
+    },
+    {
+      "id": "simulation",
+      "label": "Simulation / transfer terms",
+      "label_cn": "仿真 / 迁移用语",
+      "count": 4396
+    },
+    {
+      "id": "planning",
+      "label": "Planning / control terms",
+      "label_cn": "规划 / 控制部分用语",
+      "count": 951
+    },
+    {
+      "id": "manipulation",
+      "label": "Manipulation / grasp terms",
+      "label_cn": "操作 / 抓取用语",
+      "count": 6881
+    },
+    {
+      "id": "dexterity",
+      "label": "Dexterity / robot hand terms",
+      "label_cn": "灵巧操作 / 机械手用语",
+      "count": 453
+    },
+    {
+      "id": "navigation",
+      "label": "Navigation / locomotion terms",
+      "label_cn": "导航 / 运动用语",
+      "count": 3640
+    },
+    {
+      "id": "tactile",
+      "label": "Tactile / force sensor terms",
+      "label_cn": "触觉 / 力传感用语",
+      "count": 585
+    },
+    {
+      "id": "interaction",
+      "label": "Human–robot interaction terms",
+      "label_cn": "人机交互用语",
+      "count": 357
+    },
+    {
+      "id": "memory",
+      "label": "Memory / continual / ICL terms",
+      "label_cn": "记忆 / 持续与上下文学习用语",
+      "count": 632
+    }
+  ],
+  "edges": [
+    {
+      "source": "dexterity",
+      "target": "foundation",
+      "count": 43,
+      "display": false
+    },
+    {
+      "source": "dexterity",
+      "target": "imitation",
+      "count": 50,
+      "display": false
+    },
+    {
+      "source": "dexterity",
+      "target": "interaction",
+      "count": 6,
+      "display": false
+    },
+    {
+      "source": "dexterity",
+      "target": "manipulation",
+      "count": 436,
+      "display": false
+    },
+    {
+      "source": "dexterity",
+      "target": "memory",
+      "count": 5,
+      "display": false
+    },
+    {
+      "source": "dexterity",
+      "target": "navigation",
+      "count": 28,
+      "display": false
+    },
+    {
+      "source": "dexterity",
+      "target": "planning",
+      "count": 17,
+      "display": false
+    },
+    {
+      "source": "dexterity",
+      "target": "reinforcement",
+      "count": 106,
+      "display": true
+    },
+    {
+      "source": "dexterity",
+      "target": "simulation",
+      "count": 156,
+      "display": true
+    },
+    {
+      "source": "dexterity",
+      "target": "tactile",
+      "count": 93,
+      "display": false
+    },
+    {
+      "source": "dexterity",
+      "target": "vla",
+      "count": 100,
+      "display": false
+    },
+    {
+      "source": "dexterity",
+      "target": "world",
+      "count": 30,
+      "display": false
+    },
+    {
+      "source": "foundation",
+      "target": "imitation",
+      "count": 110,
+      "display": false
+    },
+    {
+      "source": "foundation",
+      "target": "interaction",
+      "count": 77,
+      "display": true
+    },
+    {
+      "source": "foundation",
+      "target": "manipulation",
+      "count": 1320,
+      "display": true
+    },
+    {
+      "source": "foundation",
+      "target": "memory",
+      "count": 422,
+      "display": true
+    },
+    {
+      "source": "foundation",
+      "target": "navigation",
+      "count": 645,
+      "display": false
+    },
+    {
+      "source": "foundation",
+      "target": "planning",
+      "count": 104,
+      "display": false
+    },
+    {
+      "source": "foundation",
+      "target": "reinforcement",
+      "count": 525,
+      "display": false
+    },
+    {
+      "source": "foundation",
+      "target": "simulation",
+      "count": 814,
+      "display": false
+    },
+    {
+      "source": "foundation",
+      "target": "tactile",
+      "count": 40,
+      "display": false
+    },
+    {
+      "source": "foundation",
+      "target": "vla",
+      "count": 926,
+      "display": true
+    },
+    {
+      "source": "foundation",
+      "target": "world",
+      "count": 327,
+      "display": false
+    },
+    {
+      "source": "imitation",
+      "target": "interaction",
+      "count": 20,
+      "display": false
+    },
+    {
+      "source": "imitation",
+      "target": "manipulation",
+      "count": 662,
+      "display": true
+    },
+    {
+      "source": "imitation",
+      "target": "memory",
+      "count": 17,
+      "display": false
+    },
+    {
+      "source": "imitation",
+      "target": "navigation",
+      "count": 117,
+      "display": false
+    },
+    {
+      "source": "imitation",
+      "target": "planning",
+      "count": 47,
+      "display": false
+    },
+    {
+      "source": "imitation",
+      "target": "reinforcement",
+      "count": 283,
+      "display": false
+    },
+    {
+      "source": "imitation",
+      "target": "simulation",
+      "count": 307,
+      "display": true
+    },
+    {
+      "source": "imitation",
+      "target": "tactile",
+      "count": 51,
+      "display": false
+    },
+    {
+      "source": "imitation",
+      "target": "vla",
+      "count": 148,
+      "display": false
+    },
+    {
+      "source": "imitation",
+      "target": "world",
+      "count": 66,
+      "display": false
+    },
+    {
+      "source": "interaction",
+      "target": "manipulation",
+      "count": 91,
+      "display": true
+    },
+    {
+      "source": "interaction",
+      "target": "memory",
+      "count": 7,
+      "display": false
+    },
+    {
+      "source": "interaction",
+      "target": "navigation",
+      "count": 74,
+      "display": false
+    },
+    {
+      "source": "interaction",
+      "target": "planning",
+      "count": 17,
+      "display": false
+    },
+    {
+      "source": "interaction",
+      "target": "reinforcement",
+      "count": 31,
+      "display": false
+    },
+    {
+      "source": "interaction",
+      "target": "simulation",
+      "count": 58,
+      "display": false
+    },
+    {
+      "source": "interaction",
+      "target": "tactile",
+      "count": 20,
+      "display": false
+    },
+    {
+      "source": "interaction",
+      "target": "vla",
+      "count": 22,
+      "display": false
+    },
+    {
+      "source": "interaction",
+      "target": "world",
+      "count": 5,
+      "display": false
+    },
+    {
+      "source": "manipulation",
+      "target": "memory",
+      "count": 124,
+      "display": true
+    },
+    {
+      "source": "manipulation",
+      "target": "navigation",
+      "count": 649,
+      "display": false
+    },
+    {
+      "source": "manipulation",
+      "target": "planning",
+      "count": 363,
+      "display": false
+    },
+    {
+      "source": "manipulation",
+      "target": "reinforcement",
+      "count": 1182,
+      "display": true
+    },
+    {
+      "source": "manipulation",
+      "target": "simulation",
+      "count": 2185,
+      "display": true
+    },
+    {
+      "source": "manipulation",
+      "target": "tactile",
+      "count": 469,
+      "display": true
+    },
+    {
+      "source": "manipulation",
+      "target": "vla",
+      "count": 1664,
+      "display": true
+    },
+    {
+      "source": "manipulation",
+      "target": "world",
+      "count": 515,
+      "display": true
+    },
+    {
+      "source": "memory",
+      "target": "navigation",
+      "count": 62,
+      "display": false
+    },
+    {
+      "source": "memory",
+      "target": "planning",
+      "count": 6,
+      "display": false
+    },
+    {
+      "source": "memory",
+      "target": "reinforcement",
+      "count": 71,
+      "display": false
+    },
+    {
+      "source": "memory",
+      "target": "simulation",
+      "count": 72,
+      "display": false
+    },
+    {
+      "source": "memory",
+      "target": "tactile",
+      "count": 3,
+      "display": false
+    },
+    {
+      "source": "memory",
+      "target": "vla",
+      "count": 66,
+      "display": false
+    },
+    {
+      "source": "memory",
+      "target": "world",
+      "count": 33,
+      "display": false
+    },
+    {
+      "source": "navigation",
+      "target": "planning",
+      "count": 408,
+      "display": true
+    },
+    {
+      "source": "navigation",
+      "target": "reinforcement",
+      "count": 833,
+      "display": true
+    },
+    {
+      "source": "navigation",
+      "target": "simulation",
+      "count": 1061,
+      "display": true
+    },
+    {
+      "source": "navigation",
+      "target": "tactile",
+      "count": 34,
+      "display": false
+    },
+    {
+      "source": "navigation",
+      "target": "vla",
+      "count": 196,
+      "display": false
+    },
+    {
+      "source": "navigation",
+      "target": "world",
+      "count": 225,
+      "display": false
+    },
+    {
+      "source": "planning",
+      "target": "reinforcement",
+      "count": 185,
+      "display": false
+    },
+    {
+      "source": "planning",
+      "target": "simulation",
+      "count": 396,
+      "display": true
+    },
+    {
+      "source": "planning",
+      "target": "tactile",
+      "count": 21,
+      "display": false
+    },
+    {
+      "source": "planning",
+      "target": "vla",
+      "count": 54,
+      "display": false
+    },
+    {
+      "source": "planning",
+      "target": "world",
+      "count": 57,
+      "display": false
+    },
+    {
+      "source": "reinforcement",
+      "target": "simulation",
+      "count": 1032,
+      "display": true
+    },
+    {
+      "source": "reinforcement",
+      "target": "tactile",
+      "count": 59,
+      "display": false
+    },
+    {
+      "source": "reinforcement",
+      "target": "vla",
+      "count": 361,
+      "display": false
+    },
+    {
+      "source": "reinforcement",
+      "target": "world",
+      "count": 241,
+      "display": false
+    },
+    {
+      "source": "simulation",
+      "target": "tactile",
+      "count": 147,
+      "display": true
+    },
+    {
+      "source": "simulation",
+      "target": "vla",
+      "count": 820,
+      "display": false
+    },
+    {
+      "source": "simulation",
+      "target": "world",
+      "count": 483,
+      "display": true
+    },
+    {
+      "source": "tactile",
+      "target": "vla",
+      "count": 70,
+      "display": false
+    },
+    {
+      "source": "tactile",
+      "target": "world",
+      "count": 39,
+      "display": false
+    },
+    {
+      "source": "vla",
+      "target": "world",
+      "count": 277,
+      "display": false
+    }
+  ],
+  "matched_at_least_one": 15325,
+  "displayed_edges": 22,
+  "suppressed_pairs": [
+    [
+      "dexterity",
+      "manipulation"
+    ]
+  ]
+}

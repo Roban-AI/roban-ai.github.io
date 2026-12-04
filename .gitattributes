@@ -1,0 +1,4 @@
+# Preserve the paper's original CSV bytes, including their CRLF line endings.
+/blog/levels-of-embodied-intelligence/data/landscape/*.csv -text whitespace=cr-at-eol
+# Preserve shader strings emitted by the pinned third-party Three.js bundle.
+/assets/vendor/three-*.min.js whitespace=-blank-at-eol

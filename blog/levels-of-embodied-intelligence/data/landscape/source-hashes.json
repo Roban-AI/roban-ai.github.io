@@ -1,0 +1,13 @@
+{
+  "paper_version": "v1.151",
+  "metadata_watermark": "2026-12-01",
+  "source_sha256": {
+    "annual_counts.csv": "0c7e359c72f028902d375c597001383413a474130d8b2e44f6faa4e2572c7a52",
+    "annual_union.csv": "2fdfe49b7df2696eae3222d9364e52f59198ae645936035e63262f58e7b3e34f",
+    "chart_tokens.json": "224b04a7dfd806b1f1414eca998b879778dcd0db93f7040a26ba19932a91b350",
+    "counts.json": "8cae36fc0a28a78177c66e8b545e5eac3841ddd0d8f61e7a03ce860c712e44a3",
+    "queries.json": "569e6a28e53576c562df557845b42d36119be1acf4be5e8ac5994b7c0817cc60",
+    "topics.json": "17ba77961f983b94eeb6571d22f8af126e30d1c35c82ec28f018a3524c3c99a6",
+    "SOURCE_README.md": "64cee0bcf047b90f9a31a45f278923930c1981ee836236585509fa676b028c46"
+  }
+}
