@@ -53,3 +53,11 @@ Keep the official `LICENSE` unchanged as `three-LICENSE.txt`. Check source and
 bundle hashes when upgrading; rerun browser motion/fallback checks after any
 library change. Modern `WebGLRenderer` needs WebGL 2. Pages remain fully readable
 when that decorative enhancement is unavailable.
+
+## hls.js light build
+
+`hls-1.5.20.light.min.js` contains the official **hls.js v1.5.20** light bundle (`dist/hls.light.min.js`, MSE/fMP4 adaptive bitrate engine without unnecessary legacy demuxers) paired with its official Apache-2.0 license in `hls-LICENSE.txt`. It exposes `window.Hls` for adaptive HLS video playback without relying on a runtime CDN.
+
+- Package: `https://registry.npmjs.org/hls.js/-/hls.js-1.5.20.tgz`
+- `dist/hls.light.min.js` SHA-256: `4a582e5e99d6a424c5f50b5e716d70dc256cd9b6c264cdba95c5ea2a4df9328a`
+- `LICENSE` (`hls-LICENSE.txt`) SHA-256: `ca8773cf798c7ed997d4dd7c8e23c348699f8d5b7462636694cc14de6cda12db`
