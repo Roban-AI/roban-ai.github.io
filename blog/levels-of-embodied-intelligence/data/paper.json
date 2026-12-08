@@ -52,6 +52,24 @@
   },
   "news": [
     {
+      "date": "2026-12-08",
+      "tag": {
+        "en": "Media",
+        "zh": "媒体报道"
+      },
+      "text": {
+        "en": "Levels of Embodied Intelligence (LoEI) is featured in a report by 具身智能之心 (WeChat).",
+        "zh": "具身智能分级（LoEI）获「具身智能之心」微信公众号深度报道。"
+      },
+      "link": {
+        "label": {
+          "en": "Read report",
+          "zh": "阅读报道原文"
+        },
+        "url": "https://mp.weixin.qq.com/s/NhvtDVSUPFZMxqPmLCmfew"
+      }
+    },
+    {
       "date": "2026-12-04",
       "tag": {
         "en": "arXiv",
